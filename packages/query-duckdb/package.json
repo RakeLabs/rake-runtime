@@ -24,7 +24,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@duckdb/node-api": "2.0.1-r.1",
+    "@duckdb/node-api": "2.0.1-r.2",
     "@rake/connector-sdk": "workspace:*",
     "@rake/query": "workspace:*"
   }
