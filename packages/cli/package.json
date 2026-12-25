@@ -1,0 +1,42 @@
+{
+  "name": "@rake/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rake command-line interface: inspect connectors, validate configuration, inspect sources, run operations, and query staged files, direct local scans, and connector scan datasets.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "rake": "./bin/rake.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node ./bin/rake.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@rake/connector-filesystem": "workspace:*",
+    "@rake/connector-postgres": "workspace:*",
+    "@rake/connector-rest": "workspace:*",
+    "@rake/connector-sdk": "workspace:*",
+    "@rake/connector-sftp": "workspace:*",
+    "@rake/core": "workspace:*",
+    "@rake/query": "workspace:*",
+    "@rake/query-duckdb": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@rake/example-filesystem-list",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "List and read local files through the Rake runtime.",
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "dependencies": {
+    "@rake/connector-filesystem": "workspace:*",
+    "@rake/core": "workspace:*"
+  }
+}

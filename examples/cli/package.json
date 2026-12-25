@@ -1,0 +1,15 @@
+{
+  "name": "@rake/example-cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Run the Rake CLI against a local synthetic CSV.",
+  "scripts": {
+    "start": "rake config validate --config rake.json",
+    "list-files": "rake run --config rake.json --source data --operation list --input-file input.json",
+    "query": "rake query --config rake.json --dataset people=data:data/people.csv:csv --sql \"SELECT team, count(*) AS n FROM people GROUP BY team ORDER BY team\""
+  },
+  "dependencies": {
+    "@rake/cli": "workspace:*"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "connectors": ["filesystem"],
+  "sources": {
+    "data": {
+      "connector": "filesystem",
+      "config": { "root": "." }
+    }
+  }
+}

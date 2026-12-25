@@ -1,0 +1,10 @@
+packages:
+  - "packages/*"
+  - "examples/*"
+
+# ssh2 ships an optional native crypto addon (built via node-gyp-build) and
+# cpu-features is optional too. Rake uses ssh2's pure-JavaScript fallback so the
+# project does not require a native toolchain on developer machines or CI.
+allowBuilds:
+  cpu-features: false
+  ssh2: false

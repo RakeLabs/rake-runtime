@@ -1,0 +1,23 @@
+{
+  "name": "@rake/connector-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rake connector SDK: manifests, capabilities, contexts, error taxonomy, and conformance checks.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

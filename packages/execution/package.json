@@ -1,0 +1,30 @@
+{
+  "name": "@rake/execution",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rake execution providers: embedded and isolated child-process execution behind one cancellable contract.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@rake/connector-sdk": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

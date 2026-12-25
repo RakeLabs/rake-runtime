@@ -1,0 +1,34 @@
+{
+  "name": "@rake/connector-sftp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rake SFTP connector: root-confined list, stat, streamed read, bounded write, and delete over SSH with mandatory host-key and known_hosts verification.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@rake/connector-sdk": "workspace:*",
+    "ssh2": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/ssh2": "^1.15.6"
+  }
+}

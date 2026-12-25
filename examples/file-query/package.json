@@ -1,0 +1,17 @@
+{
+  "name": "@rake/example-file-query",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Query synthetic CSV and JSONL files with SQL through Rake and DuckDB.",
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "dependencies": {
+    "@rake/connector-filesystem": "workspace:*",
+    "@rake/connector-sftp": "workspace:*",
+    "@rake/core": "workspace:*",
+    "@rake/query": "workspace:*",
+    "@rake/query-duckdb": "workspace:*"
+  }
+}

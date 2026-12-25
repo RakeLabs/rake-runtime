@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@rake/connector-sdk": ["./packages/connector-sdk/src/index.ts"],
+      "@rake/core": ["./packages/core/src/index.ts"],
+      "@rake/connector-filesystem": ["./packages/connector-filesystem/src/index.ts"],
+      "@rake/connector-sftp": ["./packages/connector-sftp/src/index.ts"],
+      "@rake/connector-postgres": ["./packages/connector-postgres/src/index.ts"],
+      "@rake/connector-rest": ["./packages/connector-rest/src/index.ts"],
+      "@rake/query": ["./packages/query/src/index.ts"],
+      "@rake/query-duckdb": ["./packages/query-duckdb/src/index.ts"],
+      "@rake/flow": ["./packages/flow/src/index.ts"],
+      "@rake/execution": ["./packages/execution/src/index.ts"],
+      "@rake/cli": ["./packages/cli/src/index.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts"]
+}
