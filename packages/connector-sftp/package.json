@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@rake/connector-sdk": "workspace:*",
-    "ssh2": "^1.17.0",
+    "ssh2": "^2.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
