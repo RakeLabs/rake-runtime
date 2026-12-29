@@ -1,101 +1,216 @@
-# Rake Runtime
+<p align="center">
+  <img src="./docs/assets/banner.svg" alt="Rake Runtime — One runtime for all your data. Connect, query, process, execute." width="100%" />
+</p>
 
-**One runtime for all your data.** Connect. Query. Process. Execute.
+<p align="center">
+  <a href="https://github.com/RakeLabs/rake-runtime/actions/workflows/ci.yml">
+    <img src="https://github.com/RakeLabs/rake-runtime/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/license-Apache--2.0-0f172a?style=flat-square" alt="License: Apache-2.0" />
+  </a>
+  <img src="https://img.shields.io/badge/Node.js-22%2B-0f172a?style=flat-square&amp;logo=nodedotjs&amp;logoColor=5FA04E" alt="Node.js 22 or newer" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="Strict TypeScript" />
+  <img src="https://img.shields.io/badge/status-pre--1.0%20%C2%B7%20unpublished-f59e0b?style=flat-square" alt="Pre-1.0 and unpublished" />
+</p>
 
-Rake is an open-source, embeddable, extensible **Universal Data Runtime** for
-TypeScript and Node.js. It gives developers one consistent architecture for
-connecting to, querying, processing, and executing operations across
-heterogeneous data sources.
+<p align="center">
+  <strong>One runtime for all your data.</strong><br />
+  An open-source, embeddable <strong>Universal Data Runtime</strong> for TypeScript and Node.js.<br />
+  Connect. Query. Process. Execute.
+</p>
+
+> [!IMPORTANT]
+> **Pre-1.0 and deliberately narrow.** Rake Runtime implements a real, tested
+> vertical slice across its documented scope. Packages are private and
+> unpublished. See [Implementation Status](./docs/implementation/STATUS.md) for
+> verified capabilities, evidence, and known limitations before depending on it.
+
+## Why Rake Runtime
+
+Rake Runtime gives TypeScript teams **one consistent foundation for working with
+heterogeneous data** — without turning every source into a fake database,
+without a mandatory hosted platform, and without hiding what happens under the
+hood.
+
+- **One architecture, many systems.** Files, SFTP, PostgreSQL, and REST APIs all
+  plug into the same runtime through a typed connector contract. Add a connector
+  once; use it from embedded code, streaming pipelines, SQL queries, and the CLI.
+- **Capabilities over assumptions.** Each source advertises exactly what it can
+  do. The runtime validates capabilities before dispatch and never pretends a
+  file share is a database or an API is a table.
+- **Streaming-first by design.** Reads, rows, HTTP pages, queries, and flow
+  stages are lazy and bounded. Backpressure, cancellation, deadlines, and
+  deterministic cleanup are part of the contract — not afterthoughts.
+- **Safe defaults with explicit escape hatches.** Root-confined paths, mandatory
+  SFTP host-key verification, origin-bounded REST requests, bound SQL
+  parameters, secret references, redacted errors, and byte/row limits ship in
+  the box.
+- **Engine-agnostic querying.** SQL is a layered capability, not a core
+  assumption. The query service owns validation, staged limits, plan reporting,
+  and cleanup; DuckDB is an optional adapter in its own package.
+- **Boring, inspectable operations.** No global registry, no hidden plugin
+  discovery, no code-from-input execution, no implicit network access. Every
+  boundary is an explicit decision.
 
 Rake is **not** a database, database server, ORM, warehouse, hosted platform, or
-mandatory SaaS product. It is a framework that works with the systems you
-already run. Databases are one class of source alongside files, storage systems,
-APIs, and messaging platforms.
+mandatory SaaS product. It is the embeddable runtime layer that works with the
+systems you already run.
 
-## Status: early and deliberately narrow
+## Architecture
 
-This repository implements a real, tested vertical slice. It does not implement
-the whole vision yet, and the documentation says so plainly.
+<p align="center">
+  <img src="./docs/assets/architecture.svg" alt="Rake Runtime architecture: application code and CLI above the Rake runtime and processing packages, a connector SDK contract, and official filesystem, SFTP, PostgreSQL, and REST connectors." width="100%" />
+</p>
 
-| Area | Status |
-| --- | --- |
-| Monorepo, build, lint, typecheck, tests, CI | Implemented |
-| Connector SDK: manifests, capabilities, contexts, errors, conformance kit | Implemented |
-| Core runtime: named sources, lifecycle, capability gating, cancellation | Implemented |
-| Local filesystem connector: `list`, `stat`, streamed `read`, `write`, `delete` | Implemented |
-| SFTP connector: `list`, `stat`, streamed `read`, `write`, `delete`; mandatory host-key verification with pinned keys, fingerprints, or `known_hosts` | Implemented |
-| PostgreSQL connector: streamed `query`, validated `scan` pushdown, `execute`, bounded `transaction`, `schema` | Implemented |
-| REST connector: `request`, streamed `paginate` with origin/path and size policy | Implemented |
-| Query service + DuckDB adapter: SQL over staged CSV/JSON/JSONL files, with opt-in direct local scans | Implemented |
-| Flow / streaming transforms | Implemented (`map`, `filter`, `flatMap`, `validate`, `batch`, sink writing) |
-| Execution providers (embedded, isolated) | Implemented |
-| Execution provider (remote) | Designed only, not implemented |
-| CLI: discovery, config validation, sources, operations, SQL, explicit connector plugins | Implemented |
+The architecture is intentionally small at the center and strict at the edges:
 
-Nothing above should be assumed to work unless the table says it does.
+- **`@rake/core`** owns named sources, connector registration, lazy or eager
+  connection, lifecycle rollback, capability-gated dispatch, cancellation,
+  deadlines, and idempotent close.
+- **`@rake/connector-sdk`** defines manifests, API-version checks, capabilities,
+  operations, typed contexts, stable `RakeError` codes, redaction, and the
+  connector conformance kit.
+- **Official connectors** implement native operations and depend only on the
+  SDK. They never import core.
+- **`@rake/query`, `@rake/flow`, and `@rake/execution`** add optional processing
+  capabilities without bloating the runtime core. DuckDB is isolated behind
+  the optional `@rake/query-duckdb` adapter.
+- **`@rake/cli`** exposes the same runtime as a one-shot command-line tool with
+  strict configuration and explicitly loaded plugins.
+
+See [Architecture Overview](./docs/architecture/OVERVIEW.md) for layer,
+dependency, lifecycle, and failure-handling details.
 
 ## Quick start
 
+**Requirements:** Node.js 22 or newer and pnpm 12.
+
+```bash
+git clone https://github.com/RakeLabs/rake-runtime.git
+cd rake-runtime
+pnpm install
+pnpm build
+```
+
+Packages are not published to npm yet; inside this workspace, examples and
+applications resolve `@rake/*` packages through pnpm.
+
+### Run your first query
+
+This embedded example registers the local filesystem connector, streams a CSV
+through a private staging directory, and runs SQL through the optional DuckDB
+adapter:
+
 ```ts
 import { Rake } from "@rake/core";
-import { filesystemConnector, listFiles, readFile } from "@rake/connector-filesystem";
+import { filesystemConnector } from "@rake/connector-filesystem";
+import { createQueryService } from "@rake/query";
+import { createDuckDBQueryEngine } from "@rake/query-duckdb";
 
 const rake = await Rake.create({
   connectors: [filesystemConnector],
   sources: {
-    local: { connector: "filesystem", config: { root: "./data" } },
+    local: {
+      connector: "filesystem",
+      config: { root: "./data" },
+    },
   },
 });
 
+const queries = createQueryService({
+  engine: () => createDuckDBQueryEngine({ memoryLimit: "256MB" }),
+});
+
 try {
-  const source = rake.source("local");
+  const result = await queries.query(
+    [
+      {
+        name: "people",
+        source: rake.source("local"),
+        sourceName: "local",
+        path: "people.csv",
+        format: "csv",
+      },
+    ],
+    "SELECT team, count(*) AS n FROM people GROUP BY team ORDER BY n DESC",
+  );
 
-  // Capabilities are discoverable before use.
-  console.log(source.capabilities());
+  console.log(result.plan.strategy); // "staged-scan"
 
-  const listing = await listFiles(source, { recursive: true });
-  console.log(listing.entries.map((entry) => entry.path));
-
-  // Reads are streamed in bounded chunks.
-  for await (const chunk of readFile(source, { path: "people.csv" })) {
-    // consume bytes
+  for await (const row of result.rows) {
+    console.log(row);
   }
 } finally {
+  await queries.close();
   await rake.close();
 }
 ```
 
-A runnable version lives in [`examples/filesystem-list`](./examples/filesystem-list).
+A complete runnable version lives in
+[`examples/file-query`](./examples/file-query).
 
-SFTP sources use the same helpers after swapping the connector:
+### Try the CLI
 
-```ts
-import { createSftpConnector, listRemoteFiles } from "@rake/connector-sftp";
-
-const rake = await Rake.create({
-  connectors: [createSftpConnector()],
-  sources: {
-    archive: {
-      connector: "sftp",
-      config: {
-        host: "sftp.example.com",
-        username: "deploy",
-        root: "/srv/export",
-        passwordSecret: "sftp/password", // resolved by the runtime secret provider
-        hostKeyFingerprints: ["SHA256:..."], // or knownHostsFile; verification cannot be disabled
-      },
-    },
-  },
-  secrets: { get: (reference) => keychain.read(reference) },
-});
-
-const listing = await listRemoteFiles(rake.source("archive"), { recursive: true });
+```bash
+node packages/cli/bin/rake.mjs connectors list
+node packages/cli/bin/rake.mjs config validate --config rake.json
+node packages/cli/bin/rake.mjs run --config rake.json --source data \
+  --operation list --input '{"path":"."}'
+node packages/cli/bin/rake.mjs query --config rake.json \
+  --dataset people=data:people.csv:csv \
+  --sql 'SELECT team, count(*) AS n FROM people GROUP BY team'
 ```
 
-PostgreSQL sources use native operations with bound parameters:
+The CLI emits JSON or JSON Lines, returns stable JSON error codes, resolves
+secrets from environment variables named in the config, bounds queries with
+`--timeout-ms` (`RAKE_TIMEOUT`, distinct from `RAKE_ABORTED`), and loads
+external connectors only from explicit repeatable `--plugin` flags. See the
+[CLI Guide](./docs/guides/CLI.md).
+
+## SQL over heterogeneous data — with honest plans
+
+<p align="center">
+  <img src="./docs/assets/query-strategies.svg" alt="Three query dataset strategies: staged scan for all readable sources, opt-in direct scan for allowed local directories, and caller-described pushdown through a connector's normalized scan descriptor." width="100%" />
+</p>
+
+Every query dataset reports exactly how it was accessed:
+
+| Strategy | When it runs | What Rake does |
+| --- | --- | --- |
+| `staged-scan` | Default for readable sources | Streams bytes through the connector `read` operation into a private per-query directory, then scans locally. |
+| `direct-scan` | Opt-in local files inside an allowed directory | Validates `realpath` containment, regular-file type, and byte limits, then lets DuckDB read the file in place. |
+| `pushdown` | Caller supplies a normalized connector scan descriptor | Calls a connector advertising `dataset.scan` (currently PostgreSQL), applies projection and simple `AND` predicates with bound values, stages JSON Lines, and runs the full SQL locally. |
+
+The query service is engine-agnostic and owns validation, per-dataset and total
+staging bounds, cancellation, plan metadata, and guaranteed cleanup. The
+DuckDB adapter accepts one parameterized read-only `SELECT`, streams rows lazily,
+and keeps its native dependency out of `@rake/core` and `@rake/query`.
+
+**Honest boundaries:** Rake does not parse SQL to derive projections or
+predicates, does not push joins or aggregates into sources, and does not claim
+distributed federation. `OR`, `IN`, `LIKE`, functions, joins, and aggregates
+are evaluated locally over staged or scan output. See the
+[Query Engine Guide](./docs/architecture/QUERY-ENGINE.md) for limits, type
+inference behavior, and error codes.
+
+## Connectors
+
+| Connector | Package | Native operations | Built-in guardrails |
+| --- | --- | --- | --- |
+| **Filesystem** | `@rake/connector-filesystem` | `list`, `stat`, streamed `read`, `write`, `delete` | Root confinement, traversal defense, fail-closed symlink policy, entry/byte limits, atomic replace |
+| **SFTP** | `@rake/connector-sftp` | `list`, `stat`, streamed `read`, `write`, `delete` | Mandatory host-key verification (pinned keys, SHA256 fingerprints, or `known_hosts`), remote-root confinement, secret references, byte/entry limits |
+| **PostgreSQL** | `@rake/connector-postgres` | streamed `query`, validated `scan`, `execute`, bounded `transaction`, bounded `schema` | Pooled connections, bound parameters always, server/client timeouts, row limits, cursor cancellation, secret references |
+| **REST** | `@rake/connector-rest` | `request`, streamed `paginate` | Base-URL and path-prefix policy, opt-in plain HTTP/mutating methods/redirects, secret-reference auth, bounded request/response sizes and pages |
+
+SFTP configuration is rejected before connecting unless trusted host material
+is supplied; verification cannot be disabled. REST requests never leave the
+configured base URL or optional path prefixes, and mutating methods are opt-in.
+PostgreSQL `query` streams through a cursor; `execute` is explicitly documented
+as buffered and bounded, not a large-read path.
 
 ```ts
-import { executePostgres, postgresConnector, queryPostgres } from "@rake/connector-postgres";
+import { postgresConnector, queryPostgres } from "@rake/connector-postgres";
 
 const rake = await Rake.create({
   connectors: [postgresConnector],
@@ -106,7 +221,7 @@ const rake = await Rake.create({
         host: "db.example.com",
         database: "analytics",
         user: "rake_reader",
-        passwordSecret: "postgres/password", // resolved by the runtime secret provider
+        passwordSecret: "postgres/password",
         ssl: true,
       },
     },
@@ -118,87 +233,13 @@ for await (const row of queryPostgres(rake.source("warehouse"), {
   sql: "SELECT id, name FROM accounts WHERE id >= $1 ORDER BY id",
   params: [100],
 })) {
-  // one row per object; results are streamed through a cursor
-}
-
-await executePostgres(rake.source("warehouse"), {
-  sql: "UPDATE accounts SET active = $1 WHERE id = $2",
-  params: [false, 42],
-});
-```
-
-REST sources are bounded by configuration, not by caller-supplied URLs:
-
-```ts
-import { paginateRest, requestRest, restConnector } from "@rake/connector-rest";
-
-const rake = await Rake.create({
-  connectors: [restConnector],
-  sources: {
-    api: {
-      connector: "rest",
-      config: {
-        baseUrl: "https://api.example.com/v1/",
-        allowedMethods: ["GET"],
-        auth: { type: "bearer", tokenSecret: "api/token" },
-        pagination: { mode: "json", recordsPath: "data", nextPath: "meta.next" },
-      },
-    },
-  },
-  secrets: { get: (reference) => keychain.read(reference) },
-});
-
-const response = await requestRest(rake.source("api"), { path: "accounts/42" });
-for await (const record of paginateRest(rake.source("api"), { path: "accounts" })) {
-  // one record per page entry
+  console.log(row);
 }
 ```
 
-## Query files with SQL
+## Streaming flows and execution
 
-The query service is engine-agnostic; the optional DuckDB adapter is the first
-engine implementation. Datasets are streamed through their connector into a
-private temporary directory, then scanned locally:
-
-```ts
-import { createQueryService } from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
-
-const queries = createQueryService({
-  engine: () => createDuckDBQueryEngine(),
-  limits: { maxBytesPerDataset: 64 * 1024 * 1024 },
-});
-
-try {
-  const result = await queries.query(
-    [{ name: "people", source: rake.source("local"), path: "people.csv", format: "csv" }],
-    "SELECT team, count(*) AS n FROM people WHERE id > ? GROUP BY team",
-    [0],
-  );
-
-  for await (const row of result.rows) {
-    console.log(row);
-  }
-} finally {
-  await queries.close();
-}
-```
-
-Every dataset reports the strategy that actually ran: `staged-scan` for files
-streamed into a private staging directory, `direct-scan` for opted-in local files
-read in place from an allowed directory, and `pushdown` for caller-described
-connector scans staged as JSON Lines. Rake does not parse SQL to derive
-projections or predicates. See
-[`examples/file-query`](./examples/file-query) for a runnable join across two
-formats and [`examples/postgres-scan-query`](./examples/postgres-scan-query) for
-a caller-described PostgreSQL scan joined with a local CSV (with an offline CSV
-fallback), plus
-[`docs/architecture/QUERY-ENGINE.md`](./docs/architecture/QUERY-ENGINE.md)
-for limits, inference behaviour, scan descriptors, and error codes.
-
-## Process and execute
-
-`@rake/flow` adds lazy, bounded transforms over `AsyncIterable`:
+**`@rake/flow`** adds lazy, pull-based transforms over any `AsyncIterable`:
 
 ```ts
 import { batch, filter, map, writeToSink } from "@rake/flow";
@@ -208,151 +249,171 @@ await writeToSink(
     map(filter(readRecords(), (record) => record.active), enrich, { concurrency: 4 }),
     500,
   ),
-  { write: (items) => store.writeAll(items), close: () => store.flush() },
+  {
+    write: (items) => store.writeAll(items),
+    close: () => store.flush(),
+  },
 );
 ```
 
-`@rake/execution` exposes embedded and isolated providers behind one contract.
-Handlers are registered explicitly; no request can name code to load or evaluate.
+- `map` preserves order with bounded concurrency; `filter`, `flatMap`,
+  `validate`, and `batch` compose into pipelines.
+- `writeToSink` closes the sink exactly once, stops before pulling upstream when
+  already aborted, and preserves the original failure if cleanup also fails.
 
-```ts
-import { createEmbeddedExecutionProvider } from "@rake/execution";
+**`@rake/execution`** provides one request/event/result contract behind
+interchangeable providers:
 
-const provider = createEmbeddedExecutionProvider({
-  handlers: {
-    clean: { streaming: false, handler: (input) => normalize(input) },
-  },
-});
+- **Embedded provider:** explicit handler registry; no `eval`, dynamic import,
+  or code-from-input path.
+- **Isolated provider:** one operator-supplied child process per execution over
+  a strict NDJSON protocol with version negotiation, bounded messages,
+  deadlines, cancellation, and guaranteed termination.
+- **Remote provider:** designed only, not implemented.
 
-const result = await provider.execute({ operation: "clean", input: rows });
-await provider.close();
-```
+The isolated provider provides **process and failure separation, not a security
+sandbox**: workers inherit the parent environment, filesystem, and network. See
+[Flow](./docs/architecture/FLOW.md) and
+[Execution Model](./docs/architecture/EXECUTION-MODEL.md).
 
-The isolated provider starts one operator-supplied child process per execution
-over a strict NDJSON protocol with bounded messages, version negotiation,
-cancellation, deadlines, and guaranteed process termination. It is **process and
-failure separation, not a security sandbox**: workers inherit the environment,
-filesystem, and network. See
-[`examples/flow-execution`](./examples/flow-execution),
-[`docs/architecture/FLOW.md`](./docs/architecture/FLOW.md), and
-[`docs/architecture/EXECUTION-MODEL.md`](./docs/architecture/EXECUTION-MODEL.md).
+## Security and reliability
 
-## Use the CLI
+Security boundaries and failure behavior are part of the public design, not
+optional add-ons:
 
-`@rake/cli` exposes the same runtime from the command line. Configuration is a
-strict JSON file; connectors come from a compiled-in allow-list plus explicit
-`--plugin` modules and secrets are
-read from environment variables named in the file.
+- **Path confinement** for filesystem and SFTP operations, including traversal
+  defense, symlink policy, and canonical remote roots.
+- **Host-key verification cannot be disabled** for SFTP; pinned keys,
+  fingerprints, and bounded `known_hosts` files are supported. Host certificates
+  (`@cert-authority`) are not supported by the current transport.
+- **REST is a policy boundary**, not a general-purpose network proxy. Configure
+  narrow base URLs and path prefixes; cross-origin redirects and pagination
+  links are rejected.
+- **Secrets are references** resolved through the runtime provider; resolved
+  values are never logged or copied into error context.
+- **Boundaries are enforced everywhere:** byte limits, row limits, stream item
+  bounds, staging limits, timeouts, and cooperative cancellation.
+- **Cleanup is deterministic:** failed initialization rolls back, partial
+  failure closes created instances, and `close()` is idempotent.
+- **Structured, redacted errors:** stable `RakeError` codes with conservative
+  context redaction for sensitive fields.
+- **No implicit code loading:** connectors are registered explicitly; the CLI
+  plugin flags are the allow-list; configuration files cannot import modules.
 
-```bash
-pnpm build
-node packages/cli/bin/rake.mjs connectors list
-node packages/cli/bin/rake.mjs config validate --config rake.json
-node packages/cli/bin/rake.mjs run --config rake.json --source data \
-  --operation list --input '{"path":"."}'
-node packages/cli/bin/rake.mjs query --config rake.json \
-  --dataset people=data:people.csv:csv \
-  --sql 'SELECT team, count(*) AS n FROM people GROUP BY team'
-```
-
-Output is JSON or JSON Lines; errors are JSON with stable codes. Queries accept
-staged file datasets (including `--file-dataset` JSON descriptors for CSV/JSON
-parse options), explicit `--scan-dataset table=source:descriptor.json`
-connector scans, and opt-in local in-place scans declared with
-`--direct-dataset` or a descriptor `directPath` plus `--direct-root` (all
-validated by `@rake/query`; never derived from SQL). `rake query --timeout-ms`
-bounds setup, staging, and execution and reports `RAKE_TIMEOUT` after
-cooperatively cancelling work and cleaning up staging. The CLI
-has no server mode, no plugin discovery, and no isolated execution command;
-external connectors load only from repeatable `--plugin <module>` flags, and
-storage writes go through `rake run --operation write`. See
-[`docs/guides/CLI.md`](./docs/guides/CLI.md) and
-[`examples/cli`](./examples/cli).
+Report suspected vulnerabilities according to the
+[Security Policy](./SECURITY.md).
 
 ## Packages
 
-| Package | Purpose |
+| Package | Responsibility |
 | --- | --- |
-| `@rake/connector-sdk` | Connector contract, manifests, capabilities, contexts, errors, conformance kit. |
-| `@rake/core` | Embedded runtime: source registry, lifecycle, capability-gated dispatch. |
-| `@rake/connector-filesystem` | Root-confined local filesystem connector. |
-| `@rake/connector-sftp` | Root-confined SFTP connector with mandatory host-key verification and `known_hosts` support. |
-| `@rake/connector-postgres` | Pooled PostgreSQL connector: streamed parameterized `query`, validated `scan` projection/predicate pushdown, `execute`, bounded `transaction`, bounded `schema` introspection. |
-| `@rake/connector-rest` | Policy-bounded REST connector: `request`, streamed `paginate`, secret-reference auth. |
-| `@rake/query` | Engine-agnostic query service: bounded staging, planning metadata, streamed rows, cancellation. |
-| `@rake/query-duckdb` | Optional DuckDB engine adapter for `@rake/query`. |
-| `@rake/flow` | Lazy, cancellable streaming transforms and bounded sink writing. |
-| `@rake/execution` | Embedded and isolated execution providers behind one contract. |
-| `@rake/cli` | Command-line discovery, config validation, source inspection, operations, SQL queries, and explicitly loaded connector plugins over an allow-list. |
+| `@rake/connector-sdk` | Connector contract, manifests, capabilities, contexts, errors, redaction, conformance kit |
+| `@rake/core` | Embedded runtime: source registry, lifecycle, capability-gated dispatch, cancellation, plugins |
+| `@rake/connector-filesystem` | Root-confined local filesystem operations |
+| `@rake/connector-sftp` | Root-confined SFTP operations with mandatory host-key verification |
+| `@rake/connector-postgres` | Pooled PostgreSQL operations with streamed queries and validated scan descriptors |
+| `@rake/connector-rest` | Policy-bounded REST requests and streamed pagination |
+| `@rake/query` | Engine-agnostic query service: validation, bounded staging, plans, cancellation, cleanup |
+| `@rake/query-duckdb` | Optional DuckDB adapter for `@rake/query` |
+| `@rake/flow` | Lazy, bounded streaming transforms and sink writing |
+| `@rake/execution` | Embedded and isolated execution providers behind one contract |
+| `@rake/cli` | One-shot command-line discovery, config validation, operations, and SQL |
 
-All packages are currently `private` and unpublished. Nothing is published to a
-registry by this repository.
+All packages are currently `private: true` at version `0.0.0`; nothing is
+published to a registry by this repository.
 
-## Design principles
+## Examples
 
-- **Capability-driven.** A source advertises only what it can actually do. The
-  runtime checks capabilities before dispatching an operation.
-- **Query is layered, not assumed.** SQL is available through an optional engine
-  adapter over sources that can stream bytes. Results report how each dataset
-  was accessed (`staged-scan`, opt-in `direct-scan` for allowed local files, or
-  `pushdown` for a caller-described connector `scan`), and connectors are not
-  forced to pretend they are databases. Rake does not parse SQL to derive
-  pushdown descriptors, and joins/aggregates stay in the local engine.
-- **Native semantics.** Connectors are not forced into a universal CRUD shape.
-  The filesystem connector offers `list`, `stat`, `read`, `write`, and `delete`;
-  PostgreSQL offers `query`, `scan`, `execute`, `transaction`, and `schema`;
-  REST offers `request` and `paginate`. None of them pretends to share
-  operations it does not implement.
-- **Streaming-first.** Large reads are streamed with backpressure and bounded
-  chunk sizes. Nothing buffers an entire file to return it.
-- **Explicit registration.** There is no global mutable registry. Connectors are
-  passed in explicitly and sources are named by configuration.
-- **Deterministic cleanup.** Partial initialization failures roll back, and
-  `close()` is idempotent.
-- **Honest limits.** Safe defaults over convenience: path traversal is rejected,
-  symlinks fail closed, host keys are always verified, and byte limits are
-  enforced.
+Every example uses synthetic data, runs offline after `pnpm install && pnpm build`,
+and has its own README:
 
-## Non-goals for the first release
+| Example | Demonstrates | Run |
+| --- | --- | --- |
+| [`filesystem-list`](./examples/filesystem-list) | Runtime creation, recursive listing, bounded file streaming | `pnpm --filter @rake/example-filesystem-list start` |
+| [`file-query`](./examples/file-query) | SQL join across local CSV and JSONL, optional SFTP dataset | `pnpm --filter @rake/example-file-query start` |
+| [`postgres-scan-query`](./examples/postgres-scan-query) | Caller-described PostgreSQL scan joined with local CSV, offline fallback | `pnpm --filter @rake/example-postgres-scan-query start` |
+| [`flow-execution`](./examples/flow-execution) | Bounded flow transforms, embedded and isolated execution providers | `pnpm --filter @rake/example-flow-execution start` |
+| [`cli`](./examples/cli) | Config validation, source listing, and SQL aggregation through the CLI | `pnpm --filter @rake/example-cli start` |
 
-- A database server or replacement storage engine.
-- A hosted control plane or mandatory account system.
-- A warehouse, lakehouse, scheduler, or orchestration platform.
-- A visual no-code builder or plugin marketplace.
-- Hundreds of connectors before the SDK stabilizes.
-- A custom SQL parser or query engine.
+## Documentation
 
-## Development
+| Start here | Go deeper |
+| --- | --- |
+| [Getting Started](./docs/guides/GETTING-STARTED.md) | [Architecture Overview](./docs/architecture/OVERVIEW.md) |
+| [CLI Guide](./docs/guides/CLI.md) | [Query Engine](./docs/architecture/QUERY-ENGINE.md) |
+| [Connector Spec](./docs/architecture/CONNECTOR-SPEC.md) | [Flow Pipelines](./docs/architecture/FLOW.md) |
+| [Build a Connector](./docs/guides/BUILD-A-CONNECTOR.md) | [Execution Model](./docs/architecture/EXECUTION-MODEL.md) |
+| [Implementation Status](./docs/implementation/STATUS.md) | [Roadmap](./docs/implementation/ROADMAP.md) |
+| [API Stability](./docs/API-STABILITY.md) | [Publishing Process](./docs/guides/PUBLISHING.md) |
+| [Security Policy](./SECURITY.md) | [Changelog](./CHANGELOG.md) |
 
-Requirements: Node.js 22 or newer, pnpm 12.
+## Development and quality
 
-The DuckDB adapter ships prebuilt native binaries for Windows x64/arm64, macOS
-x64/arm64, and Linux x64/arm64 (glibc and musl). No C++ toolchain is required.
+Rake Runtime uses strict TypeScript, pnpm workspaces, Biome, Vitest, and a
+fail-closed CI setup:
 
 ```bash
 pnpm install
-pnpm format:check
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm build
+pnpm check          # format, lint, typecheck, unit tests, build
+pnpm test:coverage  # coverage gates over packages/*/src
 pnpm test:integration
 ```
 
-Or run everything in sequence:
+- **Tests:** 41 unit test files / 504 tests passing, with enforced coverage
+  floors of 78% statements, 73% branches, 76% functions, and 78% lines.
+- **Integration coverage:** built-CLI subprocess tests, example execution,
+  packaging/consumer imports, loopback HTTP and SSH/SFTP servers, DuckDB query
+  strategies, and env-gated live PostgreSQL, SFTP, and public REST suites.
+- **CI matrix:** format, lint, typecheck, unit tests, build, integration tests,
+  coverage, dependency audit, and live PostgreSQL integration across Linux
+  (Node 22 and 24), Windows (Node 24), and macOS (Node 24).
+- **Security automation:** CodeQL and Dependabot are configured in `.github/`.
 
-```bash
-pnpm check
-```
+Latest verified command results and known limitations live in
+[Implementation Status](./docs/implementation/STATUS.md). CI workflows run on
+GitHub Actions:
+[`RakeLabs/rake-runtime/actions`](https://github.com/RakeLabs/rake-runtime/actions).
 
-Coverage is enforced by `pnpm test:coverage`.
+DuckDB ships prebuilt native binaries for Windows, macOS, and Linux on
+x64/arm64 (glibc and musl); no C++ toolchain is required.
 
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for conventions and the connector
-authoring workflow, [`docs/API-STABILITY.md`](./docs/API-STABILITY.md) for the
-pre-1.0 compatibility policy, [`CHANGELOG.md`](./CHANGELOG.md) for changes, and
-[`docs/implementation/STATUS.md`](./docs/implementation/STATUS.md) for the
-current verified state, limitations, and open release risks.
+## Current scope and roadmap
+
+**Implemented and tested:** connector SDK and runtime, filesystem, SFTP,
+PostgreSQL, and REST connectors, staged/direct/pushdown query service with the
+DuckDB adapter, streaming flows, embedded and isolated execution providers, CLI,
+examples, and the documentation in this repository.
+
+**Deliberately not in this release:**
+
+- A database server, storage engine, warehouse, scheduler, orchestration
+  platform, hosted control plane, or mandatory account system.
+- A visual no-code builder, plugin marketplace, or automatic plugin discovery.
+- Automatic SQL planning, SQL-derived scan descriptors, join/aggregate
+  pushdown, distributed federation, or Parquet support.
+- Hardened sandboxing of untrusted workers; the isolated provider is process
+  separation only.
+- Remote execution (protocol design only), SFTP host certificates, or OpenAPI
+  and MCP adapters.
+- Hundreds of connectors before the SDK and API stability policy mature.
+
+The project is pre-1.0; see [API Stability](./docs/API-STABILITY.md) and the
+[Roadmap](./docs/implementation/ROADMAP.md).
+
+## Contributing
+
+Contributions, bug reports, and design feedback are welcome.
+
+- Read [CONTRIBUTING.md](./CONTRIBUTING.md) for repository conventions,
+  dependency rules, and the connector authoring workflow.
+- Run `pnpm check` before opening a pull request.
+- Keep tests deterministic and use **synthetic data only**; never commit real
+  credentials or personal data.
+- Preserve documented security boundaries and honest capability claims.
+
+If Rake Runtime is useful to you, consider starring the repository or sharing
+feedback on the architecture and developer experience.
 
 ## License
 
-Apache-2.0. See [`LICENSE`](./LICENSE).
+Apache-2.0. See [LICENSE](./LICENSE).

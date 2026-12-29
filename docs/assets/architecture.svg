@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Rake Runtime architecture</title>
+  <desc id="arch-desc">Layered architecture: application code and CLI sit above the Rake runtime and processing packages. A connector SDK contract connects the runtime to filesystem, SFTP, PostgreSQL, and REST connectors.</desc>
+  <defs>
+    <linearGradient id="arch-bg" x1="0" y1="0" x2="1200" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#081120"/>
+      <stop offset="1" stop-color="#0b162b"/>
+    </linearGradient>
+    <linearGradient id="core-bg" x1="56" y1="220" x2="406" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#102642"/>
+      <stop offset="1" stop-color="#0d1a31"/>
+    </linearGradient>
+    <linearGradient id="core-accent" x1="56" y1="220" x2="406" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="sdk-accent" x1="56" y1="420" x2="1144" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="app-icon" x1="80" y1="119" x2="120" y2="159" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <pattern id="arch-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" opacity="0.10"/>
+    </pattern>
+    <filter id="card-shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.26"/>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#38bdf8" opacity="0.7"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#818cf8" opacity="0.75"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="740" rx="26" fill="url(#arch-bg)"/>
+  <rect width="1200" height="740" rx="26" fill="url(#arch-dots)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="738.5" rx="25.25" fill="none" stroke="#1f3352" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="56" y="29" width="146" height="25" rx="12.5" fill="#0c2738" stroke="#155e75"/>
+  <text x="129" y="46" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.7" fill="#67e8f9">ARCHITECTURE</text>
+  <text x="218" y="48" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#f1f5f9">Small core. Strong contracts. Pluggable everything.</text>
+  <text x="1144" y="47" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#64748b">IMPLEMENTED IN THIS REPOSITORY</text>
+
+  <!-- Layer labels -->
+  <text x="56" y="89" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#64748b">APPLICATION LAYER</text>
+  <text x="56" y="209" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#64748b">RUNTIME &amp; PROCESSING</text>
+  <text x="56" y="409" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#64748b">CONNECTOR CONTRACT</text>
+  <text x="56" y="537" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#64748b">OFFICIAL CONNECTORS</text>
+
+  <!-- Application layer -->
+  <g filter="url(#card-shadow)">
+    <rect x="56" y="100" width="524" height="78" rx="16" fill="#0e1a2f" stroke="#22314f"/>
+    <rect x="620" y="100" width="524" height="78" rx="16" fill="#0e1a2f" stroke="#22314f"/>
+  </g>
+  <rect x="80" y="119" width="40" height="40" rx="11" fill="url(#app-icon)"/>
+  <text x="100" y="145" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" fill="#ffffff">&lt;/&gt;</text>
+  <text x="136" y="136" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="600" fill="#f8fafc">Application code</text>
+  <text x="136" y="158" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">TypeScript · Node.js · services · jobs · embedded workflows</text>
+  <rect x="644" y="119" width="40" height="40" rx="11" fill="#12304a" stroke="#0e7490"/>
+  <text x="664" y="145" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#67e8f9">&gt;_</text>
+  <text x="700" y="136" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="600" fill="#f8fafc">Command line</text>
+  <text x="700" y="158" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">@rake/cli · strict JSON config · JSON / JSONL output · explicit plugins</text>
+
+  <!-- Connectors to runtime -->
+  <path d="M318 178 L318 214" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.7" marker-end="url(#arrow-cyan)"/>
+  <path d="M882 178 L882 214" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.7" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Runtime & processing cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="56" y="220" width="350" height="160" rx="18" fill="url(#core-bg)" stroke="#2a5a80"/>
+    <rect x="430" y="220" width="240" height="160" rx="18" fill="#111b36" stroke="#3f3fa8"/>
+    <rect x="694" y="220" width="206" height="160" rx="18" fill="#0f1b32" stroke="#2b4c6b"/>
+    <rect x="924" y="220" width="220" height="160" rx="18" fill="#151a36" stroke="#4b4a9c"/>
+  </g>
+  <rect x="56" y="220" width="350" height="4" rx="2" fill="url(#core-accent)"/>
+  <text x="78" y="251" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#f8fafc">Rake runtime</text>
+  <text x="386" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#67e8f9">@rake/core</text>
+  <line x1="78" y1="262" x2="384" y2="262" stroke="#22506e"/>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#cbd5e1">
+    <circle cx="84" cy="280" r="2.5" fill="#22d3ee"/>
+    <text x="96" y="284">Named sources · explicit connector registration</text>
+    <circle cx="84" cy="303" r="2.5" fill="#22d3ee"/>
+    <text x="96" y="307">Capability-gated dispatch</text>
+    <circle cx="84" cy="326" r="2.5" fill="#22d3ee"/>
+    <text x="96" y="330">Lifecycle rollback · idempotent close</text>
+    <circle cx="84" cy="349" r="2.5" fill="#22d3ee"/>
+    <text x="96" y="353">Cancellation · deadlines · secret references</text>
+  </g>
+
+  <text x="452" y="251" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f8fafc">Query</text>
+  <text x="452" y="269" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#a5b4fc">@rake/query</text>
+  <line x1="452" y1="278" x2="648" y2="278" stroke="#2e3578"/>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">
+    <circle cx="456" cy="295" r="2.2" fill="#818cf8"/>
+    <text x="466" y="299">Engine-agnostic contracts</text>
+    <circle cx="456" cy="316" r="2.2" fill="#818cf8"/>
+    <text x="466" y="320">Bounded disk staging</text>
+    <circle cx="456" cy="337" r="2.2" fill="#818cf8"/>
+    <text x="466" y="341">Direct scan + pushdown plans</text>
+    <circle cx="456" cy="358" r="2.2" fill="#818cf8"/>
+    <text x="466" y="362">Optional DuckDB adapter</text>
+  </g>
+  <text x="452" y="374" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#818cf8">@rake/query-duckdb</text>
+
+  <text x="716" y="251" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f8fafc">Flow</text>
+  <text x="716" y="269" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#7dd3fc">@rake/flow</text>
+  <line x1="716" y1="278" x2="878" y2="278" stroke="#244663"/>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">
+    <circle cx="720" cy="295" r="2.2" fill="#38bdf8"/>
+    <text x="730" y="299">Lazy AsyncIterable pipelines</text>
+    <circle cx="720" cy="316" r="2.2" fill="#38bdf8"/>
+    <text x="730" y="320">map · filter · flatMap</text>
+    <circle cx="720" cy="337" r="2.2" fill="#38bdf8"/>
+    <text x="730" y="341">validate · batch</text>
+    <circle cx="720" cy="358" r="2.2" fill="#38bdf8"/>
+    <text x="730" y="362">Cancellable sink writing</text>
+  </g>
+
+  <text x="946" y="251" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f8fafc">Execution</text>
+  <text x="946" y="269" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#c4b5fd">@rake/execution</text>
+  <line x1="946" y1="278" x2="1122" y2="278" stroke="#38357a"/>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">
+    <circle cx="950" cy="295" r="2.2" fill="#a78bfa"/>
+    <text x="960" y="299">One provider contract</text>
+    <circle cx="950" cy="316" r="2.2" fill="#a78bfa"/>
+    <text x="960" y="320">Embedded handler registry</text>
+    <circle cx="950" cy="337" r="2.2" fill="#a78bfa"/>
+    <text x="960" y="341">Isolated NDJSON workers</text>
+    <circle cx="950" cy="358" r="2.2" fill="#fbbf24"/>
+    <text x="960" y="362">Process separation, not a sandbox</text>
+  </g>
+
+  <!-- Runtime to SDK -->
+  <path d="M231 380 L231 416" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.7" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Connector SDK -->
+  <g filter="url(#card-shadow)">
+    <rect x="56" y="420" width="1088" height="86" rx="18" fill="#121a35" stroke="#3940a0"/>
+  </g>
+  <rect x="56" y="420" width="1088" height="4" rx="2" fill="url(#sdk-accent)"/>
+  <rect x="80" y="439" width="40" height="44" rx="11" fill="#1b2150" stroke="#4f46e5"/>
+  <text x="100" y="467" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="18" font-weight="700" fill="#a5b4fc">{ }</text>
+  <text x="136" y="453" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="600" fill="#f8fafc">Connector SDK</text>
+  <text x="136" y="474" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#a5b4fc">@rake/connector-sdk</text>
+
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" fill="#c7d2fe">
+    <rect x="458" y="445" width="144" height="28" rx="14" fill="#1a1f4a" stroke="#4338ca"/>
+    <text x="530" y="463" text-anchor="middle">Manifests + API version</text>
+    <rect x="612" y="445" width="142" height="28" rx="14" fill="#1a1f4a" stroke="#4338ca"/>
+    <text x="683" y="463" text-anchor="middle">Capabilities + ops</text>
+    <rect x="764" y="445" width="106" height="28" rx="14" fill="#1a1f4a" stroke="#4338ca"/>
+    <text x="817" y="463" text-anchor="middle">Typed contexts</text>
+    <rect x="880" y="445" width="118" height="28" rx="14" fill="#1a1f4a" stroke="#4338ca"/>
+    <text x="939" y="463" text-anchor="middle">Errors + redaction</text>
+    <rect x="1008" y="445" width="112" height="28" rx="14" fill="#1a1f4a" stroke="#4338ca"/>
+    <text x="1064" y="463" text-anchor="middle">Conformance kit</text>
+  </g>
+
+  <!-- SDK to connectors -->
+  <path d="M600 506 L600 544" stroke="#818cf8" stroke-width="1.6" stroke-opacity="0.7" marker-end="url(#arrow-indigo)" stroke-dasharray="4 5"/>
+
+  <!-- Official connector cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="56" y="548" width="257" height="118" rx="16" fill="#0e1a2f" stroke="#22314f"/>
+    <rect x="333" y="548" width="257" height="118" rx="16" fill="#0e1a2f" stroke="#22314f"/>
+    <rect x="610" y="548" width="257" height="118" rx="16" fill="#0e1a2f" stroke="#22314f"/>
+    <rect x="887" y="548" width="257" height="118" rx="16" fill="#0e1a2f" stroke="#22314f"/>
+  </g>
+
+  <!-- Filesystem -->
+  <rect x="74" y="566" width="34" height="34" rx="9" fill="#0f2b3d" stroke="#0e7490"/>
+  <path d="M84 578 H91 L94 581 H101 V591 H84 Z" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="122" y="582" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#f8fafc">Filesystem</text>
+  <text x="122" y="598" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#67e8f9">@rake/connector-filesystem</text>
+  <text x="74" y="624" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">list · stat · read · write · delete</text>
+  <text x="74" y="646" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#94a3b8">Root confinement · symlink-safe</text>
+
+  <!-- SFTP -->
+  <rect x="351" y="566" width="34" height="34" rx="9" fill="#0f2d2a" stroke="#047857"/>
+  <path d="M368 578 L378 582 V589 C378 594 373.5 597 368 598.5 C362.5 597 358 594 358 589 V582 Z" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M365 589 L367.5 591.5 L372 586.5" fill="none" stroke="#34d399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="399" y="582" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#f8fafc">SFTP</text>
+  <text x="399" y="598" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#6ee7b7">@rake/connector-sftp</text>
+  <text x="351" y="624" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">list · stat · read · write · delete</text>
+  <text x="351" y="646" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#94a3b8">Mandatory host-key checks · known_hosts</text>
+
+  <!-- PostgreSQL -->
+  <rect x="628" y="566" width="34" height="34" rx="9" fill="#1c214f" stroke="#4338ca"/>
+  <ellipse cx="645" cy="577" rx="9" ry="3.5" fill="none" stroke="#a5b4fc" stroke-width="1.6"/>
+  <path d="M636 577 V591 C636 594 640 595.5 645 595.5 C650 595.5 654 594 654 591 V577" fill="none" stroke="#a5b4fc" stroke-width="1.6"/>
+  <path d="M636 584 C636 587 640 588.5 645 588.5 C650 588.5 654 587 654 584" fill="none" stroke="#a5b4fc" stroke-width="1.4" opacity="0.7"/>
+  <text x="676" y="582" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#f8fafc">PostgreSQL</text>
+  <text x="676" y="598" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#a5b4fc">@rake/connector-postgres</text>
+  <text x="628" y="624" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#cbd5e1">query · scan · execute · transaction · schema</text>
+  <text x="628" y="646" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#94a3b8">Pooled · bound params · row limits</text>
+
+  <!-- REST -->
+  <rect x="905" y="566" width="34" height="34" rx="9" fill="#2d2713" stroke="#b45309"/>
+  <circle cx="922" cy="583" r="9" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+  <path d="M913 583 H931 M922 574 C918 578 918 588 922 592 M922 574 C926 578 926 588 922 592" fill="none" stroke="#fbbf24" stroke-width="1.3" opacity="0.85"/>
+  <text x="953" y="582" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#f8fafc">REST</text>
+  <text x="953" y="598" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#fcd34d">@rake/connector-rest</text>
+  <text x="905" y="624" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">request · paginate</text>
+  <text x="905" y="646" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#94a3b8">Origin &amp; path policy · bounded responses</text>
+
+  <!-- Footer -->
+  <text x="56" y="706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Remote execution and OpenAPI / MCP adapters are design-only and are not shown above.</text>
+  <text x="1144" y="706" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Node.js 22+ · TypeScript · ESM · Apache-2.0</text>
+</svg>

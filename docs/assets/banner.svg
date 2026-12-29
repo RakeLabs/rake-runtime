@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Rake Runtime</title>
+  <desc id="banner-desc">Rake Runtime — One runtime for all your data. Connect, query, process, and execute across heterogeneous data sources.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07101f"/>
+      <stop offset="0.55" stop-color="#0b1730"/>
+      <stop offset="1" stop-color="#111c3d"/>
+    </linearGradient>
+    <radialGradient id="glow-cyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1090 10) rotate(128) scale(310 280)">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-indigo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 320) rotate(-38) scale(330 260)">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="64" y1="102" x2="160" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.52" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="accent-line" x1="196" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" opacity="0.13"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+    <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="300" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="26" fill="url(#dots)"/>
+  <rect width="1200" height="300" rx="26" fill="url(#glow-cyan)"/>
+  <rect width="1200" height="300" rx="26" fill="url(#glow-indigo)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="25.25" fill="none" stroke="#283a5e" stroke-width="1.5"/>
+
+  <!-- Decorative data network -->
+  <g opacity="0.95">
+    <circle cx="1006" cy="150" r="112" fill="none" stroke="#38bdf8" stroke-opacity="0.13" stroke-width="1.5"/>
+    <circle cx="1006" cy="150" r="82" fill="none" stroke="#818cf8" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="4 9"/>
+    <path d="M1006 72 L1074 111 L1074 189 L1006 228 L938 189 L938 111 Z" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.5"/>
+    <g stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.5">
+      <path d="M1006 150 L1006 72"/>
+      <path d="M1006 150 L1074 111"/>
+      <path d="M1006 150 L1074 189"/>
+      <path d="M1006 150 L1006 228"/>
+      <path d="M1006 150 L938 189"/>
+      <path d="M1006 150 L938 111"/>
+    </g>
+    <g fill="#22d3ee" filter="url(#soft-glow)">
+      <circle cx="1006" cy="72" r="4.5"/>
+      <circle cx="1074" cy="189" r="4.5" fill="#818cf8"/>
+      <circle cx="938" cy="189" r="4.5" fill="#34d399"/>
+      <circle cx="938" cy="111" r="4.5" fill="#fbbf24"/>
+    </g>
+    <g fill="#0f1f3a" stroke="#38bdf8" stroke-opacity="0.45">
+      <circle cx="1074" cy="111" r="5.5"/>
+      <circle cx="1006" cy="228" r="5.5"/>
+    </g>
+    <g filter="url(#shadow)">
+      <rect x="972" y="116" width="68" height="68" rx="18" fill="url(#mark)" stroke="#7dd3fc" stroke-opacity="0.5" stroke-width="1.5"/>
+      <path d="M1006 131 L1028 142 L1006 153 L984 142 Z" fill="#ffffff"/>
+      <path d="M984 153 L1006 164 L1028 153" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+      <path d="M984 163 L1006 174 L1028 163" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+    </g>
+  </g>
+
+  <!-- Brand mark -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="102" width="96" height="96" rx="24" fill="url(#mark)"/>
+    <path d="M112 124 L140 138 L112 152 L84 138 Z" fill="#ffffff"/>
+    <path d="M84 151 L112 165 L140 151" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M84 164 L112 178 L140 164" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  </g>
+
+  <!-- Wordmark and tagline -->
+  <text x="196" y="145" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6" fill="#f8fafc">Rake <tspan font-weight="400" fill="#cbd5e1">Runtime</tspan></text>
+  <text x="198" y="184" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#67e8f9">One runtime for all your data.</text>
+  <text x="198" y="222" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3.2" fill="#94a3b8">CONNECT · QUERY · PROCESS · EXECUTE</text>
+  <rect x="198" y="240" width="324" height="2" rx="1" fill="url(#accent-line)"/>
+</svg>
