@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readdir, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -61,7 +61,7 @@ describe("direct local scans", () => {
       expect(result.plan.datasets[0]?.stagedRecords).toBeUndefined();
       expect(engine.registered[0]).toMatchObject({
         name: "people",
-        filePath: join(root, "people.csv"),
+        filePath: await realpath(join(root, "people.csv")),
         format: "csv",
       });
       expect(source.reads).toEqual([]);
