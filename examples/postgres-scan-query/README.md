@@ -14,7 +14,7 @@ From the repository root:
 ```bash
 pnpm install
 pnpm build
-pnpm --filter @rake/example-postgres-scan-query start
+pnpm --filter rake-example-postgres-scan-query start
 ```
 
 Expected rows:
@@ -39,7 +39,7 @@ RAKE_POSTGRES_HOST=127.0.0.1 \
 RAKE_POSTGRES_DATABASE=analytics \
 RAKE_POSTGRES_USER=rake_example \
 RAKE_POSTGRES_PASSWORD=secret \
-pnpm --filter @rake/example-postgres-scan-query start
+pnpm --filter rake-example-postgres-scan-query start
 ```
 
 Optional variables are `RAKE_POSTGRES_PORT` (default `5432`),

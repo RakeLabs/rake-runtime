@@ -1,4 +1,4 @@
-import type { InvokeOptions, OperationInvoker } from "@rake/connector-sdk";
+import type { InvokeOptions, OperationInvoker } from "rake-connector-sdk";
 import type { PaginateInput, RequestInput, RestResponse } from "./operations.js";
 
 /** Typed helper for the non-streaming `request` operation. */

@@ -4,7 +4,7 @@ import {
   defineOperation,
   type JsonSchema,
   type OperationDefinition,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { z } from "zod";
 import { sftpConfigValidator } from "./config.js";
 import {
@@ -64,7 +64,7 @@ const operations: readonly OperationDefinition[] = [
 export const sftpManifest: ConnectorManifest = {
   id: "sftp",
   name: "SFTP",
-  version: "0.0.0",
+  version: "0.1.0",
   apiVersion: CONNECTOR_API_VERSION,
   family: "storage",
   capabilities: sftpCapabilities,

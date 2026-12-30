@@ -6,7 +6,7 @@ import {
   type ConnectorInstance,
   type OperationContext,
   RakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   deletePath,

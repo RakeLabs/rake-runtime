@@ -1,16 +1,16 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { filesystemConnector } from "@rake/connector-filesystem";
-import { createSftpConnector } from "@rake/connector-sftp";
-import { Rake, RakeError } from "@rake/core";
+import { filesystemConnector } from "rake-connector-filesystem";
+import { createSftpConnector } from "rake-connector-sftp";
+import { Rake, RakeError } from "rake-runtime";
 import {
   createQueryService,
   type QueryDataset,
   type QueryRow,
   type QueryService,
-} from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
+} from "rake-query";
+import { createDuckDBQueryEngine } from "rake-query-duckdb";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createFakeServer } from "../../packages/connector-sftp/test/fake-transport.js";
 import { TEST_HOST_KEY } from "../../packages/connector-sftp/test/helpers.js";

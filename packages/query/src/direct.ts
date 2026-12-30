@@ -1,6 +1,6 @@
 import { realpath, stat } from "node:fs/promises";
 import { basename, isAbsolute, relative, resolve, sep } from "node:path";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import type { DirectScanOptions, QueryDataset } from "./types.js";
 
 /** A dataset that will be read in place by the engine. */

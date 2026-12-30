@@ -1,4 +1,4 @@
-import { isRakeError, type Logger, RakeError, silentLogger } from "@rake/connector-sdk";
+import { isRakeError, type Logger, RakeError, silentLogger } from "rake-connector-sdk";
 import { resolveDirectDatasets } from "./direct.js";
 import { safeErrorDetail } from "./errors.js";
 import { type StagingArea, stageDatasets } from "./staging.js";

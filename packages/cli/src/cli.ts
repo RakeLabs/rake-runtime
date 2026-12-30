@@ -6,7 +6,7 @@
  * loaded only from repeated `--plugin` command-line flags.
  */
 
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { getString, parseOptions, UsageError, type OptionSpec } from "./args.js";
 import { connectorsInspect, connectorsList } from "./commands/connectors.js";
 import { configValidate } from "./commands/config.js";
@@ -17,7 +17,7 @@ import { createProcessIo, type CliIo } from "./io.js";
 import { describeFailure } from "./output.js";
 
 /** Version reported by `rake --version`. */
-export const CLI_VERSION = "0.0.0";
+export const CLI_VERSION = "0.1.0";
 
 const USAGE = `Rake Runtime CLI
 
@@ -48,12 +48,12 @@ Notes:
   csv, json, or jsonl (default csv). Paths are relative to the connector root.
   --file-dataset declares a file dataset from a bounded JSON descriptor
   table=source:descriptor-file. The descriptor accepts path, format, csv, json,
-  maxBytes, and directPath; @rake/query validates it before use. A directPath
+  maxBytes, and directPath; rake-query validates it before use. A directPath
   dataset also requires at least one --direct-root.
   --scan-dataset declares a caller-described connector scan
   table=source:descriptor-file. The JSON file is bounded to 1 MiB and contains
   the normalized scan descriptor (schema, table, columns, where, maxRows),
-  validated by @rake/query and passed unchanged to the connector's scan
+  validated by rake-query and passed unchanged to the connector's scan
   operation. Rake never derives scan descriptors from SQL.
   --direct-dataset declares a local file dataset
   table=source:absolute-file[:format] read in place instead of staged. It

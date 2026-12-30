@@ -1,4 +1,4 @@
-import { type ConnectorInstance, type OperationContext, RakeError } from "@rake/connector-sdk";
+import { type ConnectorInstance, type OperationContext, RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { createPostgresConnector } from "../src/connector.js";
 import {

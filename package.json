@@ -1,6 +1,6 @@
 {
-  "name": "rake-runtime",
-  "version": "0.0.0",
+  "name": "rake-runtime-monorepo",
+  "version": "0.1.0",
   "private": true,
   "description": "Rake Runtime — an open-source, embeddable Universal Data Runtime. Monorepo root.",
   "type": "module",

@@ -1,5 +1,5 @@
 import { finished } from "node:stream/promises";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import type { ConnectConfig, FileEntryWithStats, SFTPWrapper, Stats } from "ssh2";
 import ssh2 from "ssh2";
 

@@ -1,4 +1,4 @@
-import { type ConnectorContext, type OperationContext, RakeError } from "@rake/connector-sdk";
+import { type ConnectorContext, type OperationContext, RakeError } from "rake-connector-sdk";
 import { expect } from "vitest";
 import { type PostgresConfig, postgresConfigValidator } from "../src/config.js";
 import type { ExecuteResult, PostgresRow, TransactionResult } from "../src/operations.js";

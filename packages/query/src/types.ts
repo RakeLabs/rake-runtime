@@ -6,7 +6,7 @@
  * streams result rows back to the caller. DuckDB lives in a separate package.
  */
 
-import type { Logger, OperationInvoker } from "@rake/connector-sdk";
+import type { Logger, OperationInvoker } from "rake-connector-sdk";
 
 /** File formats the first query vertical slice supports. */
 export type DatasetFormat = "csv" | "json" | "jsonl";

@@ -22,7 +22,16 @@ interface ExportEntry {
 
 interface PackageManifest {
   readonly name?: string;
+  readonly version?: string;
   readonly private?: boolean;
+  readonly description?: string;
+  readonly repository?: {
+    readonly type?: string;
+    readonly url?: string;
+    readonly directory?: string;
+  };
+  readonly homepage?: string;
+  readonly bugs?: { readonly url?: string };
   readonly license?: string;
   readonly type?: string;
   readonly files?: readonly string[];
@@ -75,8 +84,20 @@ describe("workspace package manifests", () => {
 
   it("declare stable publish metadata and a single ESM entrypoint", () => {
     for (const { directory, manifest } of packages) {
-      expect(manifest.name, directory).toBe(`@rake/${directory}`);
-      expect(manifest.private, directory).toBe(true);
+      const expectedName = directory === "core" ? "rake-runtime" : `rake-${directory}`;
+      expect(manifest.name, directory).toBe(expectedName);
+      expect(manifest.version, directory).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(manifest.private, directory).toBeUndefined();
+      expect(manifest.description, directory).toBeTypeOf("string");
+      expect(manifest.repository, directory).toEqual({
+        type: "git",
+        url: "git+https://github.com/RakeLabs/rake-runtime.git",
+        directory: `packages/${directory}`,
+      });
+      expect(manifest.homepage, directory).toBe("https://github.com/RakeLabs/rake-runtime#readme");
+      expect(manifest.bugs, directory).toEqual({
+        url: "https://github.com/RakeLabs/rake-runtime/issues",
+      });
       expect(manifest.license, directory).toBe("Apache-2.0");
       expect(manifest.type, directory).toBe("module");
       expect(manifest.scripts?.build, directory).toBeTypeOf("string");
@@ -117,7 +138,7 @@ describe("workspace package manifests", () => {
     const names = new Set(packages.map((entry) => entry.manifest.name));
     for (const { directory, manifest } of packages) {
       for (const [dependency, range] of Object.entries(manifest.dependencies ?? {})) {
-        if (!dependency.startsWith("@rake/")) {
+        if (!dependency.startsWith("rake-")) {
           continue;
         }
         expect(names.has(dependency), `${directory} -> ${dependency}`).toBe(true);

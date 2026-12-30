@@ -3,7 +3,7 @@ import {
   type OperationContext,
   RakeError,
   runConnectorConformance,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { createPostgresConnector } from "../src/connector.js";
 import type { PostgresRow, QueryInput } from "../src/operations.js";

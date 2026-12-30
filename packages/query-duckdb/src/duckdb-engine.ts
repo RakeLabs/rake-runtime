@@ -1,5 +1,5 @@
 /**
- * DuckDB adapter for `@rake/query`.
+ * DuckDB adapter for `rake-query`.
  *
  * The adapter owns one instance and one connection. It registers staged files
  * as views, streams result rows with `yieldRowObjectJs`, and interrupts work
@@ -16,7 +16,7 @@ import {
   type DuckDBValue,
   StatementType,
 } from "@duckdb/node-api";
-import { isRakeError, RakeError } from "@rake/connector-sdk";
+import { isRakeError, RakeError } from "rake-connector-sdk";
 import {
   assertCsvOptions,
   assertJsonOptions,
@@ -28,7 +28,7 @@ import {
   type QueryRow,
   type RegisteredTable,
   safeErrorDetail,
-} from "@rake/query";
+} from "rake-query";
 
 export interface DuckDBQueryEngineOptions {
   /** Database path. Defaults to `:memory:`. */

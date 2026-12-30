@@ -1,5 +1,5 @@
 /**
- * @rake/connector-filesystem
+ * rake-connector-filesystem
  *
  * A root-confined local filesystem connector. Advertises `storage.list`,
  * `storage.stat`, `storage.read`, `storage.write`, and `storage.delete`.

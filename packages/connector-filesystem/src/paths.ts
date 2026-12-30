@@ -1,7 +1,7 @@
 import type { Stats } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 
 /** True when `target` is `root` or lives beneath it. */
 export function isWithin(root: string, target: string): boolean {

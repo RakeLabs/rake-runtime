@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { describeFailure } from "../src/output.js";
 import { UsageError } from "../src/args.js";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { toJsonSafe, toJsonText } from "../src/output.js";
 
 describe("toJsonSafe", () => {

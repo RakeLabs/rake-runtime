@@ -1,5 +1,5 @@
 import { createHash, createHmac } from "node:crypto";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import {
   assertValidHostKeyConfig,

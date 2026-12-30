@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { batch, filter, flatMap, map, MAX_CONCURRENCY, pipeline, validate } from "../src/index.js";
 import { collect, deferred, expectCode, fromArray, tick } from "./helpers.js";

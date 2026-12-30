@@ -5,7 +5,7 @@ import {
   type ConnectorInstance,
   defineConnector,
   RakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 
 export interface TestConfig {
   readonly failConnect?: boolean;

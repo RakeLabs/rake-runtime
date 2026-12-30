@@ -1,4 +1,4 @@
-import { isRakeError, RakeError } from "@rake/connector-sdk";
+import { isRakeError, RakeError } from "rake-connector-sdk";
 import { Pool, type PoolClient } from "pg";
 import Cursor from "pg-cursor";
 import type {

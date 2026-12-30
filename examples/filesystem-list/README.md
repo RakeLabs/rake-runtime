@@ -3,8 +3,8 @@
 Lists and streams synthetic files through the Rake runtime using the local
 filesystem connector.
 
-This example is real code against the implemented `@rake/core` and
-`@rake/connector-filesystem` packages. It does not demonstrate querying, flows,
+This example is real code against the implemented `rake-runtime` and
+`rake-connector-filesystem` packages. It does not demonstrate querying, flows,
 execution, or remote sources; see the other examples for those (remote sources
 are not implemented).
 
@@ -15,7 +15,7 @@ From the repository root:
 ```bash
 pnpm install
 pnpm build
-pnpm --filter @rake/example-filesystem-list start
+pnpm --filter rake-example-filesystem-list start
 ```
 
 ## What it does

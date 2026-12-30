@@ -7,7 +7,7 @@ import {
   isRakeError,
   type OperationContext,
   RakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { type RestConfig, restConfigValidator } from "./config.js";
 import {
   fetchHttpClient,

@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-Rake Runtime is pre-1.0 and has no released versions yet. Security fixes apply to
-the current `main` branch.
+Rake Runtime is pre-1.0. The latest `0.1.x` release line and the current `main`
+branch receive security fixes.
 
 ## Reporting a vulnerability
 

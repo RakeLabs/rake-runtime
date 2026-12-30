@@ -6,11 +6,11 @@
  * connector to the CLI is a code change reviewed like any other dependency.
  */
 
-import { filesystemConnector } from "@rake/connector-filesystem";
-import { postgresConnector } from "@rake/connector-postgres";
-import { restConnector } from "@rake/connector-rest";
-import { createSftpConnector } from "@rake/connector-sftp";
-import { type ConnectorFactory, RakeError } from "@rake/connector-sdk";
+import { filesystemConnector } from "rake-connector-filesystem";
+import { postgresConnector } from "rake-connector-postgres";
+import { restConnector } from "rake-connector-rest";
+import { createSftpConnector } from "rake-connector-sftp";
+import { type ConnectorFactory, RakeError } from "rake-connector-sdk";
 
 /** Allow-listed connector factories keyed by manifest id. */
 export const BUILT_IN_CONNECTORS: Readonly<Record<string, ConnectorFactory>> = Object.freeze({

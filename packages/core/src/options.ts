@@ -1,4 +1,4 @@
-import type { ConnectorFactory, Logger, ResourceLimits, SecretAccessor } from "@rake/connector-sdk";
+import type { ConnectorFactory, Logger, ResourceLimits, SecretAccessor } from "rake-connector-sdk";
 
 /** How a configured source is connected. */
 export type ConnectMode = "lazy" | "eager";

@@ -1,4 +1,4 @@
-import { isRakeError, RakeError } from "@rake/connector-sdk";
+import { isRakeError, RakeError } from "rake-connector-sdk";
 import type { FlowOptions, FlowSink } from "./types.js";
 
 function aborted(): RakeError {

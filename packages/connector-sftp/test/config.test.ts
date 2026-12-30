@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { sftpConfigSchema, sftpConfigValidator } from "../src/config.js";
 import { makeConfig, OTHER_HOST_KEY, TEST_HOST_KEY } from "./helpers.js";

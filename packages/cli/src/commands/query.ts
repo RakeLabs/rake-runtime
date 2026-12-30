@@ -4,11 +4,11 @@
  * File datasets are declared as `table=source:path[:format]`, or in full with
  * `table=source:descriptor-file` where the JSON descriptor may set `path`,
  * `format`, `csv`, `json`, `maxBytes`, and `directPath`; the descriptor is
- * passed to `@rake/query`, which validates it before use. Direct local datasets
+ * passed to `rake-query`, which validates it before use. Direct local datasets
  * use an absolute path and are read in place by the engine, but only when the
  * caller also passes at least one explicit `--direct-root`. Scan datasets are
  * declared as `table=source:descriptor-file`; the JSON descriptor is passed
- * unchanged to `@rake/query`, which validates it before any connector call.
+ * unchanged to `rake-query`, which validates it before any connector call.
  * Staged files go through the connector's `read` operation, direct datasets
  * skip both the connector and staging, and scan datasets go through `scan`.
  * Rows are printed as one JSON object per line; plan information goes to stderr
@@ -22,7 +22,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
-import { isRakeError, RakeError } from "@rake/connector-sdk";
+import { isRakeError, RakeError } from "rake-connector-sdk";
 import {
   createQueryService,
   type CsvOptions,
@@ -32,7 +32,7 @@ import {
   type QueryParam,
   type QueryService,
   type ScanDatasetDescriptor,
-} from "@rake/query";
+} from "rake-query";
 import {
   getBoolean,
   getList,
@@ -270,7 +270,7 @@ function fileDatasetEntry(
     name: dataset.table,
     source,
     sourceName: dataset.source,
-    // Field types and cross-field rules are validated by @rake/query.
+    // Field types and cross-field rules are validated by rake-query.
     path: descriptor.path as string,
     format: (descriptor.format === undefined ? "csv" : descriptor.format) as DatasetFormat,
     ...(Object.hasOwn(descriptor, "directPath")
@@ -406,7 +406,7 @@ export async function runQuery(io: CliIo, flags: ParsedFlags, signal?: AbortSign
 
     queryRoot = await mkdtemp(join(tmpdir(), "rake-query-"));
     const root = queryRoot;
-    const { createDuckDBQueryEngine } = await import("@rake/query-duckdb");
+    const { createDuckDBQueryEngine } = await import("rake-query-duckdb");
     if (deadline.timeoutError !== undefined) {
       throw deadline.timeoutError;
     }
@@ -443,7 +443,7 @@ export async function runQuery(io: CliIo, flags: ParsedFlags, signal?: AbortSign
         name: dataset.table,
         source: activeRuntime.source(dataset.source),
         sourceName: dataset.source,
-        // Strict shape validation happens in @rake/query before any connector call.
+        // Strict shape validation happens in rake-query before any connector call.
         scan: descriptor as ScanDatasetDescriptor,
       })),
     ];

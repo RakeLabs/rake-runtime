@@ -11,7 +11,7 @@ import {
   isRakeError,
   type OperationContext,
   RakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { type FilesystemConfig, filesystemConfigValidator } from "./config.js";
 import { filesystemManifest } from "./manifest.js";
 import {

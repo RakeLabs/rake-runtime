@@ -1,8 +1,8 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { RakeError } from "@rake/connector-sdk";
-import type { QueryEngine, QueryRow } from "@rake/query";
+import type { RakeError } from "rake-connector-sdk";
+import type { QueryEngine, QueryRow } from "rake-query";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createDuckDBQueryEngine } from "../src/index.js";
 

@@ -445,7 +445,7 @@ describeCli("built CLI end to end", () => {
 
     const version = await cli(["--version"]);
     expect(version.code).toBe(0);
-    expect(version.stdout.trim()).toBe("0.0.0");
+    expect(version.stdout.trim()).toBe("0.1.0");
   });
 
   it("lists and inspects allow-listed connectors", async () => {

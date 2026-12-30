@@ -1,6 +1,6 @@
 # cli example
 
-Runs the `@rake/cli` against a synthetic local CSV: validates configuration,
+Runs the `rake-cli` against a synthetic local CSV: validates configuration,
 lists the source, and runs a SQL aggregation.
 
 ## Run
@@ -10,9 +10,9 @@ From the repository root:
 ```bash
 pnpm install
 pnpm build
-pnpm --filter @rake/example-cli start
-pnpm --filter @rake/example-cli list-files
-pnpm --filter @rake/example-cli query
+pnpm --filter rake-example-cli start
+pnpm --filter rake-example-cli list-files
+pnpm --filter rake-example-cli query
 ```
 
 The filesystem source root is `.`, so the CLI must run with this example

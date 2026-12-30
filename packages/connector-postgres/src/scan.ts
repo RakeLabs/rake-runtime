@@ -6,7 +6,7 @@
  * Callers never supply SQL text to this operation.
  */
 
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 import type { PostgresRow } from "./operations.js";
 

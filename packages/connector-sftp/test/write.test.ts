@@ -1,5 +1,5 @@
-import type { OperationContext } from "@rake/connector-sdk";
-import { type ConnectorInstance, RakeError } from "@rake/connector-sdk";
+import type { OperationContext } from "rake-connector-sdk";
+import { type ConnectorInstance, RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import {
   deleteRemotePath,

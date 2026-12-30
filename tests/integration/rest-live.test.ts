@@ -1,5 +1,5 @@
-import { paginateRest, requestRest, restConnector } from "@rake/connector-rest";
-import { Rake, RakeError } from "@rake/core";
+import { paginateRest, requestRest, restConnector } from "rake-connector-rest";
+import { Rake, RakeError } from "rake-runtime";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 /**

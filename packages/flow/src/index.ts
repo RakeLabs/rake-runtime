@@ -1,5 +1,5 @@
 /**
- * @rake/flow
+ * rake-flow
  *
  * Composable streaming transforms over `AsyncIterable`: `map`, `filter`,
  * `flatMap`, `validate`, `batch`, pipeline composition, and bounded sink

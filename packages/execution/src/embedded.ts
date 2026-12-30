@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { RakeError, type Logger, silentLogger, type ResourceLimits } from "@rake/connector-sdk";
+import { RakeError, type Logger, silentLogger, type ResourceLimits } from "rake-connector-sdk";
 import {
   abortable,
   collectExecution,

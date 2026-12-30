@@ -1,8 +1,16 @@
 {
-  "name": "@rake/core",
-  "version": "0.0.0",
-  "private": true,
+  "name": "rake-runtime",
+  "version": "0.1.0",
   "description": "Rake core runtime: source registry, lifecycle, capability-gated dispatch, and context propagation.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RakeLabs/rake-runtime.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/RakeLabs/rake-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/RakeLabs/rake-runtime/issues"
+  },
   "type": "module",
   "license": "Apache-2.0",
   "exports": {
@@ -21,6 +29,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@rake/connector-sdk": "workspace:*"
+    "rake-connector-sdk": "workspace:*"
   }
 }

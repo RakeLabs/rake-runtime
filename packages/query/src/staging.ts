@@ -2,7 +2,7 @@ import { chmod, mkdtemp, open, rm } from "node:fs/promises";
 import type { FileHandle } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { isRakeError, RakeError } from "@rake/connector-sdk";
+import { isRakeError, RakeError } from "rake-connector-sdk";
 import type { DatasetFormat, QueryDataset } from "./types.js";
 import { assertQueryDatasets } from "./validation.js";
 

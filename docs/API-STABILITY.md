@@ -1,7 +1,7 @@
 # API stability and versioning
 
-Status: **pre-1.0. Expect breaking changes.** Rake Runtime is published as
-source in a monorepo; no package is published to a registry yet.
+Status: **0.1.0 — pre-1.0. Expect breaking changes.** Public packages are
+published on npm as `rake-*`; the monorepo remains the source of truth.
 
 ## Versioning
 
@@ -18,11 +18,11 @@ source in a monorepo; no package is published to a registry yet.
 
 | Tier | Surface | Promise before 1.0 |
 | --- | --- | --- |
-| Stable | `@rake/connector-sdk` public types, connector manifest shape, capability names, `RAKE_*` error codes | Additive changes only; breaking changes need a `0.x.0` release and a migration note |
+| Stable | `rake-connector-sdk` public types, connector manifest shape, capability names, `RAKE_*` error codes | Additive changes only; breaking changes need a `0.x.0` release and a migration note |
 | Stable | CLI commands, flags, exit codes, and JSON error shape | Additive changes preferred; removals announced in the changelog |
 | Stable | Connector operation names and their documented input/output shapes | Additive optional fields only |
-| Provisional | `@rake/core` runtime API, `@rake/query` service API, `@rake/flow`, `@rake/execution` | Usable, tested, but names and options may change in a `0.x.0` |
-| Provisional | `@rake/query-duckdb` adapter options and `allowedDirectories` defaults | Tied to the DuckDB driver; may change in a `0.x.0` |
+| Provisional | `rake-runtime` runtime API, `rake-query` service API, `rake-flow`, `rake-execution` | Usable, tested, but names and options may change in a `0.x.0` |
+| Provisional | `rake-query-duckdb` adapter options and `allowedDirectories` defaults | Tied to the DuckDB driver; may change in a `0.x.0` |
 | Internal | Anything not exported from a package `index.ts`, `src/internal/*`, test helpers, staging file names, plan `strategy` strings | No compatibility promise |
 
 Capability names (`list`, `read`, `stat`, `query`, `execute`, `scan`, `request`,

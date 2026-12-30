@@ -7,7 +7,7 @@
  * executes arbitrary code supplied by the caller.
  */
 
-import type { Logger, ResourceLimits, SerializedRakeError } from "@rake/connector-sdk";
+import type { Logger, ResourceLimits, SerializedRakeError } from "rake-connector-sdk";
 
 /** Version of the host/worker execution protocol. */
 export const EXECUTION_PROTOCOL_VERSION = "1.0.0" as const;

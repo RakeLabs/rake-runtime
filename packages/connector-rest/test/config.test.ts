@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { restConfigSchema, restConfigValidator } from "../src/config.js";
 
@@ -18,7 +18,7 @@ describe("REST configuration", () => {
     expect(config.redirectMode).toBe("error");
     expect(config.maxRedirects).toBe(3);
     expect(config.failOnHttpError).toBe(true);
-    expect(config.userAgent).toBe("rake-runtime/0.0.0");
+    expect(config.userAgent).toBe("rake-runtime/0.1.0");
     expect(config.auth).toEqual({ type: "none" });
     expect(config.pagination).toMatchObject({
       mode: "none",

@@ -15,7 +15,7 @@ import {
   type Logger,
   RakeError,
   silentLogger,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 
 /** One explicitly requested connector module. */
 export interface ConnectorPlugin {

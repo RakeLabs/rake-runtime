@@ -10,7 +10,7 @@ import {
   isRakeError,
   type OperationContext,
   RakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { type SftpConfig, sftpConfigValidator } from "./config.js";
 import { createHostKeyVerifier } from "./hostkey.js";
 import { sftpManifest } from "./manifest.js";

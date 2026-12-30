@@ -22,16 +22,16 @@ engine still executes the full SQL.
 
 | Package | Purpose |
 | --- | --- |
-| `@rake/query` | Engine-agnostic query service: validation, bounded staging, planning metadata, streamed results, cancellation, cleanup. |
-| `@rake/query-duckdb` | DuckDB adapter implementing the `QueryEngine` interface. Optional; isolated so `@rake/core` and `@rake/query` never import DuckDB. |
+| `rake-query` | Engine-agnostic query service: validation, bounded staging, planning metadata, streamed results, cancellation, cleanup. |
+| `rake-query-duckdb` | DuckDB adapter implementing the `QueryEngine` interface. Optional; isolated so `rake-runtime` and `rake-query` never import DuckDB. |
 
 ## Usage
 
 ```ts
-import { Rake } from "@rake/core";
-import { filesystemConnector } from "@rake/connector-filesystem";
-import { createQueryService } from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
+import { Rake } from "rake-runtime";
+import { filesystemConnector } from "rake-connector-filesystem";
+import { createQueryService } from "rake-query";
+import { createDuckDBQueryEngine } from "rake-query-duckdb";
 
 const rake = await Rake.create({
   connectors: [filesystemConnector],
@@ -352,7 +352,7 @@ Engine registration, execution, and SQL parse/plan failures can include a
 `context.detail` summary. It is single-line, bounded to 300 characters, takes
 only the first meaningful line of the underlying engine message, and removes
 paths, URLs, credential-like assignments, control characters, and stack
-frames. The `@rake/query` `safeErrorDetail` helper implements this policy and is
+frames. The `rake-query` `safeErrorDetail` helper implements this policy and is
 used by both the query service and the DuckDB adapter. Outer messages and
 codes are unchanged; the raw cause is never serialized or printed by the CLI.
 

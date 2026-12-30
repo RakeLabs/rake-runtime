@@ -1,8 +1,8 @@
 # Connector Specification
 
-Status: **implemented** for `@rake/connector-sdk`, `@rake/core`,
-`@rake/connector-filesystem`, `@rake/connector-sftp`,
-`@rake/connector-postgres`, and `@rake/connector-rest`.
+Status: **implemented** for `rake-connector-sdk`, `rake-runtime`,
+`rake-connector-filesystem`, `rake-connector-sftp`,
+`rake-connector-postgres`, and `rake-connector-rest`.
 
 ## Manifest
 
@@ -379,7 +379,7 @@ Configuration:
 | `redirectMode` | `error` | `error`, `manual`, or same-origin `follow` |
 | `maxRedirects` | `3` | Redirect hops allowed in `follow` mode |
 | `failOnHttpError` | `true` | Throw `RAKE_OPERATION_FAILED` for non-2xx instead of returning the response |
-| `userAgent` | `rake-runtime/0.0.0` | `User-Agent` header |
+| `userAgent` | `rake-runtime/0.1.0` | `User-Agent` header |
 | `auth` | `{ type: "none" }` | `bearer`, `basic`, or custom `header` using secret references |
 | `pagination` | `{ mode: "none", ... }` | `link` or `json` pagination with page/record/byte bounds |
 

@@ -1,7 +1,7 @@
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type InvokeOptions, type OperationInvoker, RakeError } from "@rake/connector-sdk";
+import { type InvokeOptions, type OperationInvoker, RakeError } from "rake-connector-sdk";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createQueryService, type QueryDataset, type ScanDatasetDescriptor } from "../src/index.js";
 import { collect, createFakeSource, FakeEngine } from "./helpers.js";

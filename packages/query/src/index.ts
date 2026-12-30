@@ -1,5 +1,5 @@
 /**
- * @rake/query
+ * rake-query
  *
  * Engine-agnostic query service: bounded disk staging, parameterized SQL
  * execution through a `QueryEngine`, streamed rows, and cleanup metadata.

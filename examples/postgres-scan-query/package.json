@@ -1,6 +1,6 @@
 {
-  "name": "@rake/example-postgres-scan-query",
-  "version": "0.0.0",
+  "name": "rake-example-postgres-scan-query",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Join a caller-described PostgreSQL scan with a local CSV through Rake and DuckDB.",
@@ -8,10 +8,10 @@
     "start": "node src/index.mjs"
   },
   "dependencies": {
-    "@rake/connector-filesystem": "workspace:*",
-    "@rake/connector-postgres": "workspace:*",
-    "@rake/core": "workspace:*",
-    "@rake/query": "workspace:*",
-    "@rake/query-duckdb": "workspace:*"
+    "rake-connector-filesystem": "workspace:*",
+    "rake-connector-postgres": "workspace:*",
+    "rake-runtime": "workspace:*",
+    "rake-query": "workspace:*",
+    "rake-query-duckdb": "workspace:*"
   }
 }

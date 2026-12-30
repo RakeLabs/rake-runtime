@@ -4,8 +4,8 @@ import {
   listRemoteFiles,
   readRemoteFile,
   writeRemoteFile,
-} from "@rake/connector-sftp";
-import { Rake, RakeError } from "@rake/core";
+} from "rake-connector-sftp";
+import { Rake, RakeError } from "rake-runtime";
 import { describe, expect, it } from "vitest";
 import { createFakeServer } from "../../packages/connector-sftp/test/fake-transport.js";
 import { TEST_HOST_KEY } from "../../packages/connector-sftp/test/helpers.js";

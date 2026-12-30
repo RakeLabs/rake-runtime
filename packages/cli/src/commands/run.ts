@@ -6,7 +6,7 @@
  * `stream`.
  */
 
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import {
   getBoolean,
   getString,

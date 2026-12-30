@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { restLimits } from "./operations.js";
 
 /** Normalizes a configured base URL so relative paths join under its prefix. */

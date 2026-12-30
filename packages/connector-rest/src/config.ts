@@ -1,4 +1,4 @@
-import { type ConfigValidator, type JsonSchema, RakeError } from "@rake/connector-sdk";
+import { type ConfigValidator, type JsonSchema, RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 import { restMethodSchema } from "./operations.js";
 
@@ -168,7 +168,7 @@ export const restConfigSchema = z
       .boolean()
       .default(true)
       .describe("Throw RAKE_OPERATION_FAILED for non-2xx responses instead of returning them."),
-    userAgent: z.string().min(1).max(200).default("rake-runtime/0.0.0"),
+    userAgent: z.string().min(1).max(200).default("rake-runtime/0.1.0"),
     auth: authSchema,
     pagination: restPaginationSchema.default(defaultPagination),
   })

@@ -1,8 +1,8 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { OperationContext } from "@rake/connector-sdk";
-import { type ConnectorInstance, RakeError, runConnectorConformance } from "@rake/connector-sdk";
+import type { OperationContext } from "rake-connector-sdk";
+import { type ConnectorInstance, RakeError, runConnectorConformance } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { createSftpConnector } from "../src/index.js";
 import {

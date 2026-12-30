@@ -7,8 +7,8 @@ import {
   listFiles,
   readFile,
   writeFile,
-} from "@rake/connector-filesystem";
-import { Rake } from "@rake/core";
+} from "rake-connector-filesystem";
+import { Rake } from "rake-runtime";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 describe("filesystem end-to-end", () => {
   let root: string;

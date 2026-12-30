@@ -2,7 +2,7 @@ import {
   type ConnectorInstance,
   type OperationContext,
   runConnectorConformance,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { createRestConnector } from "../src/connector.js";
 import type { RequestInput, RestResponse } from "../src/operations.js";
@@ -106,7 +106,7 @@ describe("REST connector", () => {
     expect(sent?.url).toBe("https://api.example.test/v1/users?limit=2&tag=a&tag=b");
     expect(sent?.method).toBe("GET");
     expect(sent?.headers.accept).toBe("application/json");
-    expect(sent?.headers["user-agent"]).toBe("rake-runtime/0.0.0");
+    expect(sent?.headers["user-agent"]).toBe("rake-runtime/0.1.0");
     expect(sent?.headers["content-type"]).toBeUndefined();
   });
 

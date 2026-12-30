@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { expect } from "vitest";
 
 export async function collect<T>(source: AsyncIterable<T>): Promise<T[]> {

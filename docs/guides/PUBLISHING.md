@@ -1,21 +1,21 @@
 # Publishing
 
-Nothing in this repository is published to a registry. All packages are marked
-`"private": true` and no release workflow exists. Publishing requires explicit
-owner approval and a manual run; it must never be triggered automatically by a
-push, tag, or pull request.
+The eleven packages are published publicly on npm as unscoped `rake-*` packages.
+No release workflow exists. Publishing a new version requires explicit owner
+approval and a manual run; it must never be triggered automatically by a push,
+tag, or pull request.
 
-This document describes the intended process so that it can be reviewed before
-any package is made public. It is not an authorization to publish.
+This document describes the process so that it can be reviewed before any new
+version is made public. It is not an authorization to publish.
 
 ## Preconditions
 
-Before the first publish:
+Before publishing a new version:
 
-1. Remove `"private": true` from the packages being published and set accurate
-   `version`, `repository`, `homepage`, `bugs`, and `license` fields.
-2. Confirm the public package names and scope are available and owned by the
-   project.
+1. Keep `"private"` off the published packages and set accurate `version`,
+   `repository`, `homepage`, `bugs`, and `license` fields.
+2. Confirm the public package names (`rake-*`) are available and owned by the
+   project on npm.
 3. Replace `workspace:*` dependency ranges with concrete versions in published
    manifests (pnpm rewrites these during `pnpm publish`, but the result must be
    reviewed).
@@ -39,7 +39,7 @@ pnpm build
 Also pack each candidate package and inspect the tarball:
 
 ```bash
-pnpm --filter @rake/core pack --dry-run
+pnpm --filter rake-runtime pack --dry-run
 ```
 
 Confirm that no test fixtures, secrets, source maps pointing at absolute paths, or
@@ -49,8 +49,8 @@ For a local packed-consumer check with pnpm 12, install the tarballs through
 local `file:` overrides in a clean directory and declare `allowBuilds` for
 `cpu-features` and `ssh2` (both `false`; Rake uses ssh2's pure-JavaScript
 fallback) in the consumer's `pnpm-workspace.yaml`. pnpm 12 treats unapproved
-dependency build scripts as an install error, and because all packages are
-private, transitive `@rake/*` dependencies need overrides as well.
+dependency build scripts as an install error, and transitive `rake-*`
+dependencies need overrides as well when testing local tarballs.
 
 ## Manual release
 
@@ -70,10 +70,10 @@ private, transitive `@rake/*` dependencies need overrides as well.
 - Publishing with long-lived registry tokens stored in the repository.
 - Publishing packages that still contain synthetic-only or placeholder code while
   describing them as production-ready.
-- Publishing `@rake/*` packages before the API version and changelog policy are
+- Publishing `rake-*` packages before the API version and changelog policy are
   settled.
 
 ## Current state
 
-All workspace packages are private and unpublished. The CLI is available only
-from this repository.
+All eleven packages are published publicly on npm as `rake-*` at version
+`0.1.0`. The CLI is available as `rake-cli` (`npm install --global rake-cli`).

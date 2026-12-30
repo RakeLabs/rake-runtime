@@ -1,11 +1,26 @@
 # Using the Rake CLI
 
-The `@rake/cli` package is a thin command-line front end over the embedded
+The `rake-cli` package is a thin command-line front end over the embedded
 runtime, the official connectors, and the optional DuckDB query engine. It is
 not a separate control plane: every command runs in-process, connects directly,
 and exits.
 
-## Install and run (from this repository)
+## Install and run
+
+From npm:
+
+```bash
+npm install --global rake-cli
+rake --help
+```
+
+Or without a global install:
+
+```bash
+npx rake-cli --help
+```
+
+From this repository:
 
 ```bash
 pnpm install
@@ -14,7 +29,7 @@ node packages/cli/bin/rake.mjs --help
 ```
 
 The package exposes a `rake` bin. Inside the workspace you can also run it
-through pnpm, for example `pnpm --filter @rake/cli start -- --help`.
+through pnpm, for example `pnpm --filter rake-cli start -- --help`.
 
 ## Commands
 
@@ -219,7 +234,7 @@ rake query --config rake.json \
 The descriptor path is resolved against the working directory and the file is
 bounded to 1 MiB. `--scan-dataset` can be repeated and mixed with `--dataset`.
 The parsed JSON is passed unchanged to the source's `scan` operation and
-validated by `@rake/query` before any connector call, with the same strict rules
+validated by `rake-query` before any connector call, with the same strict rules
 as `QueryDataset.scan` (only `schema`, `table`, `columns`, `where`, and
 `maxRows`; bounded identifiers, columns, predicates, and rows). The source must
 advertise `dataset.scan`; there is no fallback to `read` if `scan` is missing or
@@ -251,7 +266,7 @@ rake query --config rake.json \
   `--direct-root` with no direct dataset, fails with `RAKE_INVALID_INPUT`.
 - Direct file and root paths must be absolute. Malformed specs and relative
   paths fail with `RAKE_INVALID_INPUT`.
-- `@rake/query` resolves the file and allowed roots through `realpath`; the file
+- `rake-query` resolves the file and allowed roots through `realpath`; the file
   must exist, be a regular file, resolve inside an allowed root, and fit the
   per-dataset byte limit (256 MiB by default). Symlink escapes, missing files,
   directories, and missing roots fail with `RAKE_QUERY_INVALID`; oversized
@@ -266,7 +281,7 @@ rake query --config rake.json \
   connector-specific semantics.
 
 Query staging and scanning have the same bounds and private per-run staging
-directory as `@rake/query`. Direct datasets are read in place only when
+directory as `rake-query`. Direct datasets are read in place only when
 explicitly declared with `--direct-dataset` (or a file descriptor containing
 `directPath`) and `--direct-root`, and the DuckDB allow-list is never widened
 beyond the staging directory and those roots. The CLI has no automatic SQL

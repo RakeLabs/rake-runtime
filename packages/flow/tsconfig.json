@@ -3,7 +3,7 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "@rake/connector-sdk": ["../connector-sdk/src/index.ts"]
+      "rake-connector-sdk": ["../connector-sdk/src/index.ts"]
     }
   },
   "include": ["src", "test"]

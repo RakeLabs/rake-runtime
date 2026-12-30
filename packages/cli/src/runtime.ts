@@ -5,7 +5,7 @@
  * resolve from environment variables; missing values fail closed.
  */
 
-import { Rake, type SourceDefinition } from "@rake/core";
+import { Rake, type SourceDefinition } from "rake-runtime";
 import { createEnvSecretAccessor, type PreparedConfig } from "./config.js";
 import type { CliIo } from "./io.js";
 

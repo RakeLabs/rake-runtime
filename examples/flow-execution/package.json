@@ -1,6 +1,6 @@
 {
-  "name": "@rake/example-flow-execution",
-  "version": "0.0.0",
+  "name": "rake-example-flow-execution",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Run a bounded streaming flow and both execution providers over synthetic data.",
@@ -8,7 +8,7 @@
     "start": "node src/index.mjs"
   },
   "dependencies": {
-    "@rake/execution": "workspace:*",
-    "@rake/flow": "workspace:*"
+    "rake-execution": "workspace:*",
+    "rake-flow": "workspace:*"
   }
 }

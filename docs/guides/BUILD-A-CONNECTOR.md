@@ -1,7 +1,7 @@
 # Build a Connector
 
 This guide describes the connector contract as implemented by
-`@rake/connector-sdk`. It is a draft: the SDK is pre-1.0.
+`rake-connector-sdk`. It is a draft: the SDK is pre-1.0.
 
 ## 1. Create the package
 
@@ -23,11 +23,11 @@ packages/connector-example/
 
 ```json
 {
-  "name": "@rake/connector-example",
+  "name": "rake-connector-example",
   "type": "module",
   "private": true,
   "dependencies": {
-    "@rake/connector-sdk": "workspace:*",
+    "rake-connector-sdk": "workspace:*",
     "zod": "^4.6.7"
   }
 }
@@ -36,7 +36,7 @@ packages/connector-example/
 ## 2. Define configuration validation
 
 ```ts
-import { type ConfigValidator, type JsonSchema, RakeError } from "@rake/connector-sdk";
+import { type ConfigValidator, type JsonSchema, RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 
 const schema = z.object({ endpoint: z.string().url() }).strict();
@@ -61,7 +61,7 @@ export const validator: ConfigValidator<ExampleConfig> = {
 Only declare operations you implement, and only the capabilities they need.
 
 ```ts
-import type { OperationDefinition } from "@rake/connector-sdk";
+import type { OperationDefinition } from "rake-connector-sdk";
 
 export const operations: readonly OperationDefinition[] = [
   {
@@ -76,7 +76,7 @@ export const operations: readonly OperationDefinition[] = [
 ## 4. Implement the instance
 
 ```ts
-import type { ConnectorContext, ConnectorInstance, OperationContext } from "@rake/connector-sdk";
+import type { ConnectorContext, ConnectorInstance, OperationContext } from "rake-connector-sdk";
 
 export class ExampleConnector implements ConnectorInstance {
   #config: ExampleConfig;
@@ -120,12 +120,12 @@ Rules:
 ## 5. Define the factory
 
 ```ts
-import { defineConnector } from "@rake/connector-sdk";
+import { defineConnector } from "rake-connector-sdk";
 
 export const exampleConnector = defineConnector<ExampleConfig>({
   id: "example",
   name: "Example",
-  version: "0.0.0",
+  version: "0.1.0",
   family: "api",
   capabilities: ["api.request"],
   operations,
@@ -140,7 +140,7 @@ at the runtime boundary.
 ## 6. Add typed helpers (recommended)
 
 ```ts
-import type { InvokeOptions, OperationInvoker } from "@rake/connector-sdk";
+import type { InvokeOptions, OperationInvoker } from "rake-connector-sdk";
 
 export async function fetchRecord(source: OperationInvoker, id: string, options?: InvokeOptions) {
   return (await source.execute("fetch", { id }, options)) as { id: string };
@@ -153,7 +153,7 @@ importing core.
 ## 7. Test with the conformance kit
 
 ```ts
-import { runConnectorConformance } from "@rake/connector-sdk";
+import { runConnectorConformance } from "rake-connector-sdk";
 import { exampleConnector } from "../src/index.js";
 
 it("conforms", async () => {
@@ -177,7 +177,7 @@ implemented. Do not advertise a capability the connector does not honour.
 Embedding applications import the factory and pass it explicitly:
 
 ```ts
-import { loadConnectorPlugins, Rake } from "@rake/core";
+import { loadConnectorPlugins, Rake } from "rake-runtime";
 
 const plugins = await loadConnectorPlugins(
   [{ module: "./connectors/example/dist/index.js" }],

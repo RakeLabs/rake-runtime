@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 
 /** HTTP methods a REST source may expose. */

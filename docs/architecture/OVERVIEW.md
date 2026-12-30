@@ -15,14 +15,14 @@ flowchart TD
     mcp["MCP"]
   end
 
-  subgraph runtime["@rake/core"]
+  subgraph runtime["rake-runtime"]
     registry["Source registry"]
     lifecycle["Lifecycle + cleanup"]
     dispatch["Capability-gated dispatch"]
     ctx["Contexts: cancellation, deadline, logging, secrets"]
   end
 
-  subgraph sdk["@rake/connector-sdk"]
+  subgraph sdk["rake-connector-sdk"]
     manifest["Manifest + API version"]
     caps["Capabilities + operations"]
     errors["Error taxonomy + redaction"]
@@ -45,23 +45,23 @@ flowchart TD
 
 The dashed edge is the only runtime-to-connector direction: the runtime creates
 and drives instances through the SDK contract. Connector packages never import
-`@rake/core`.
+`rake-runtime`.
 
 ## Implemented today
 
 | Layer | Package | Contents |
 | --- | --- | --- |
-| SDK | `@rake/connector-sdk` | Manifest validation, capability helpers, contexts, `RakeError`, redaction, `defineConnector`, `runConnectorConformance` |
-| Runtime | `@rake/core` | `Rake.create`, `Rake.source`, capability checks, lazy/eager connect, deadlines, cancellation, idempotent close |
-| Connector | `@rake/connector-filesystem` | `list`, `stat`, streamed `read`, `write`, `delete`; root confinement; symlink policy; byte and entry limits; atomic replace |
-| Connector | `@rake/connector-sftp` | `list`, `stat`, streamed `read`, `write`, `delete`; mandatory host-key verification including `known_hosts`; secret references; remote-root confinement; symlink policy; byte and entry limits; atomic replace |
-| Connector | `@rake/connector-postgres` | Streamed parameterized `query`, validated `scan` projection/predicate pushdown, `execute`, bounded `transaction`, bounded `schema` introspection; pooled connections; server/client timeouts; row limits; cancellation |
-| Connector | `@rake/connector-rest` | `request`, streamed `paginate`; base-URL and path policy; opt-in methods/HTTP/redirects; secret-reference auth; response/request size limits |
-| Query | `@rake/query` | Parameterized SQL over staged, direct-scanned, or caller-described pushdown datasets; bounded staging; streamed rows; strategy plan metadata; cancellation; guaranteed cleanup |
-| Query engine | `@rake/query-duckdb` | Optional DuckDB adapter: views over staged CSV/JSON/JSONL, read-only single-statement guard, streamed results, interrupt-based cancellation |
-| Flow | `@rake/flow` | Lazy, pull-based, cancellable transforms: `map` with bounded concurrency, `filter`, `flatMap`, `validate`, `batch`, `pipeline`, `writeToSink` |
-| Execution | `@rake/execution` | One request/event/result contract; embedded handler registry and one-child-per-run isolated provider over a strict NDJSON protocol |
-| CLI | `@rake/cli` | Allow-listed connector discovery, strict config validation, source inspection and health, operation execution, and SQL queries with JSON output |
+| SDK | `rake-connector-sdk` | Manifest validation, capability helpers, contexts, `RakeError`, redaction, `defineConnector`, `runConnectorConformance` |
+| Runtime | `rake-runtime` | `Rake.create`, `Rake.source`, capability checks, lazy/eager connect, deadlines, cancellation, idempotent close |
+| Connector | `rake-connector-filesystem` | `list`, `stat`, streamed `read`, `write`, `delete`; root confinement; symlink policy; byte and entry limits; atomic replace |
+| Connector | `rake-connector-sftp` | `list`, `stat`, streamed `read`, `write`, `delete`; mandatory host-key verification including `known_hosts`; secret references; remote-root confinement; symlink policy; byte and entry limits; atomic replace |
+| Connector | `rake-connector-postgres` | Streamed parameterized `query`, validated `scan` projection/predicate pushdown, `execute`, bounded `transaction`, bounded `schema` introspection; pooled connections; server/client timeouts; row limits; cancellation |
+| Connector | `rake-connector-rest` | `request`, streamed `paginate`; base-URL and path policy; opt-in methods/HTTP/redirects; secret-reference auth; response/request size limits |
+| Query | `rake-query` | Parameterized SQL over staged, direct-scanned, or caller-described pushdown datasets; bounded staging; streamed rows; strategy plan metadata; cancellation; guaranteed cleanup |
+| Query engine | `rake-query-duckdb` | Optional DuckDB adapter: views over staged CSV/JSON/JSONL, read-only single-statement guard, streamed results, interrupt-based cancellation |
+| Flow | `rake-flow` | Lazy, pull-based, cancellable transforms: `map` with bounded concurrency, `filter`, `flatMap`, `validate`, `batch`, `pipeline`, `writeToSink` |
+| Execution | `rake-execution` | One request/event/result contract; embedded handler registry and one-child-per-run isolated provider over a strict NDJSON protocol |
+| CLI | `rake-cli` | Allow-listed connector discovery, strict config validation, source inspection and health, operation execution, and SQL queries with JSON output |
 
 ## Target but not implemented
 
@@ -83,16 +83,16 @@ These appear in the diagram only where marked, and are not described as working.
 ## Dependency direction
 
 ```text
-@rake/connector-filesystem ──▶ @rake/connector-sdk
-@rake/connector-sftp ────────▶ @rake/connector-sdk
-@rake/connector-postgres ────▶ @rake/connector-sdk
-@rake/connector-rest ────────▶ @rake/connector-sdk
-@rake/core ──────────────────▶ @rake/connector-sdk
-@rake/query ─────────────────▶ @rake/connector-sdk
-@rake/query-duckdb ──────────▶ @rake/query + @rake/connector-sdk
-@rake/flow ──────────────────▶ @rake/connector-sdk
-@rake/execution ─────────────▶ @rake/connector-sdk + zod
-@rake/cli ───────────────────▶ @rake/core + official connectors + @rake/query
+rake-connector-filesystem ──▶ rake-connector-sdk
+rake-connector-sftp ────────▶ rake-connector-sdk
+rake-connector-postgres ────▶ rake-connector-sdk
+rake-connector-rest ────────▶ rake-connector-sdk
+rake-runtime ──────────────────▶ rake-connector-sdk
+rake-query ─────────────────▶ rake-connector-sdk
+rake-query-duckdb ──────────▶ rake-query + rake-connector-sdk
+rake-flow ──────────────────▶ rake-connector-sdk
+rake-execution ─────────────▶ rake-connector-sdk + zod
+rake-cli ───────────────────▶ rake-runtime + official connectors + rake-query
 ```
 
 Rules:
@@ -100,7 +100,7 @@ Rules:
 - No circular dependencies.
 - Connectors depend on the SDK only.
 - The runtime never imports a concrete connector package.
-- `@rake/query` and `@rake/core` never import DuckDB; only the optional adapter
+- `rake-query` and `rake-runtime` never import DuckDB; only the optional adapter
   does.
 - Typed connector helpers accept `OperationInvoker`, so they work with
   `RakeSource` without importing core.

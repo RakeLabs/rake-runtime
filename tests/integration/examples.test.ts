@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -43,9 +43,16 @@ const examples = {
   cli: path.join(repositoryRoot, "examples", "cli"),
 } as const;
 
-const linksReady = Object.values(examples).every((directory) =>
-  existsSync(path.join(directory, "node_modules", "@rake")),
-);
+function dependenciesLinked(directory: string): boolean {
+  const manifest = JSON.parse(readFileSync(path.join(directory, "package.json"), "utf8")) as {
+    dependencies?: Record<string, string>;
+  };
+  return Object.keys(manifest.dependencies ?? {}).every((dependency) =>
+    existsSync(path.join(directory, "node_modules", dependency)),
+  );
+}
+
+const linksReady = Object.values(examples).every(dependenciesLinked);
 
 const describeExamples = describe.skipIf(!distReady || !linksReady);
 const cliBin = path.join(repositoryRoot, "packages", "cli", "bin", "rake.mjs");
@@ -76,7 +83,7 @@ describeExamples("runnable examples", () => {
     const result = await runExample(examples.filesystemList);
     expect(result.stderr).toBe("");
     expect(result.code).toBe(0);
-    expect(result.stdout).toContain("source: data (filesystem v0.0.0)");
+    expect(result.stdout).toContain("source: data (filesystem v0.1.0)");
     expect(result.stdout).toContain("capabilities: storage.list, storage.stat, storage.read");
     expect(result.stdout).toContain("people.csv");
     expect(result.stdout).toContain("--- people.csv ---");

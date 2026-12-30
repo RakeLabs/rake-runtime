@@ -1,5 +1,5 @@
 /**
- * @rake/connector-rest
+ * rake-connector-rest
  *
  * A policy-bounded REST connector. Advertises `api.request` and `api.paginate`
  * only. Requests are confined to the configured origin and base path; redirects

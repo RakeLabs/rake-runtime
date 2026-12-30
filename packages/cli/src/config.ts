@@ -9,8 +9,8 @@
 
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import type { ConnectorFactory, SecretAccessor } from "@rake/connector-sdk";
-import { RakeError } from "@rake/connector-sdk";
+import type { ConnectorFactory, SecretAccessor } from "rake-connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 import { BUILT_IN_CONNECTORS, type ConnectorRegistry } from "./registry.js";
 

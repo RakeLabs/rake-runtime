@@ -1,15 +1,15 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { filesystemConnector } from "@rake/connector-filesystem";
-import { Rake } from "@rake/core";
+import { filesystemConnector } from "rake-connector-filesystem";
+import { Rake } from "rake-runtime";
 import {
   createQueryService,
   type QueryDataset,
   type QueryRow,
   type QueryService,
-} from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
+} from "rake-query";
+import { createDuckDBQueryEngine } from "rake-query-duckdb";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 const PEOPLE = "id,name,team\n1,Ada,platform\n2,Grace,data\n3,Linus,runtime\n";

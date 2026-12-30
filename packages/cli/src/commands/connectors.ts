@@ -5,7 +5,7 @@
  * connector package by name.
  */
 
-import type { ConnectorFactory, ConnectorManifest } from "@rake/connector-sdk";
+import type { ConnectorFactory, ConnectorManifest } from "rake-connector-sdk";
 import { getBoolean, requireString, type ParsedFlags } from "../args.js";
 import type { CliIo } from "../io.js";
 import { toJsonText } from "../output.js";

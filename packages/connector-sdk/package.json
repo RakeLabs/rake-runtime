@@ -1,8 +1,16 @@
 {
-  "name": "@rake/connector-sdk",
-  "version": "0.0.0",
-  "private": true,
+  "name": "rake-connector-sdk",
+  "version": "0.1.0",
   "description": "Rake connector SDK: manifests, capabilities, contexts, error taxonomy, and conformance checks.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RakeLabs/rake-runtime.git",
+    "directory": "packages/connector-sdk"
+  },
+  "homepage": "https://github.com/RakeLabs/rake-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/RakeLabs/rake-runtime/issues"
+  },
   "type": "module",
   "license": "Apache-2.0",
   "exports": {

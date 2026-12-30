@@ -3,7 +3,10 @@
 All notable changes are recorded here. Rake Runtime is pre-1.0; see
 [`docs/API-STABILITY.md`](./docs/API-STABILITY.md) for the compatibility policy.
 
-## Unreleased
+## 0.1.0 - 2026-12-30
+
+First public release. All eleven packages are published on npm under unscoped
+`rake-*` names at version `0.1.0`; the core runtime package is `rake-runtime`.
 
 ### Security
 
@@ -21,7 +24,7 @@ All notable changes are recorded here. Rake Runtime is pre-1.0; see
 
 - CLI query deadlines: `rake query --timeout-ms <n>` (`1`..`86400000` ms) bounds
   plugin/config/runtime setup, staging, execution, and row streaming. Expiry
-  cancels cooperatively through `@rake/query`'s `AbortSignal`, removes the
+  cancels cooperatively through `rake-query`'s `AbortSignal`, removes the
   private staging directory and temporary files, keeps stdout JSON
   Lines-only, and reports `RAKE_TIMEOUT` with exit code `1` (external cancel
   remains `RAKE_ABORTED`/`130`). Unit and built-CLI subprocess tests cover usage
@@ -61,14 +64,14 @@ All notable changes are recorded here. Rake Runtime is pre-1.0; see
   containment failures.
 - CLI scan datasets: `rake query --scan-dataset <table=source:descriptor-file>`
   (repeatable and mixable with `--dataset`) reads a bounded JSON scan descriptor
-  and passes it unchanged to `@rake/query`, which validates it strictly before any
+  and passes it unchanged to `rake-query`, which validates it strictly before any
   connector call. The source must provide the `scan` operation (`dataset.scan`);
   scan-only plans report `pushdown`, mixed plans stage files and scan rows
   locally, and there is no SQL parsing, planner, or fallback to `read`. CLI unit
   and built-CLI subprocess tests cover explicit descriptors, mixed joins,
   `--explain`, malformed files/specs, invalid descriptor shapes, duplicate table
   names, and non-scan sources.
-- Explicit connector plugin loading (`loadConnectorPlugins` in `@rake/core` and
+- Explicit connector plugin loading (`loadConnectorPlugins` in `rake-runtime` and
   repeatable `--plugin <module>` in the CLI). A module is imported only when it
   is both requested and listed in the operator-supplied allow-list; there is no
   discovery from configuration, directories, or manifests. Each plugin must
@@ -90,7 +93,7 @@ All notable changes are recorded here. Rake Runtime is pre-1.0; see
   predicate values/`LIMIT` are bound. Up to 256 projected columns and 32 `AND`
   predicates (`=`, `<>`, `<`, `<=`, `>`, `>=`) are accepted; `OR`, nulls, `IN`,
   `LIKE`, functions, and subqueries are rejected with `RAKE_INVALID_INPUT`.
-  `@rake/query` accepts a strict `QueryDataset.scan` descriptor, streams the
+  `rake-query` accepts a strict `QueryDataset.scan` descriptor, streams the
   connector's rows to a private JSON Lines staging file (bigint/date/binary
   serialized), applies the same byte/record/abort/cleanup limits, and reports
   per-dataset `pushdown` metadata plus mixed-strategy and pushdown notes. One
@@ -139,9 +142,9 @@ All notable changes are recorded here. Rake Runtime is pre-1.0; see
   secrets); all five documented examples run as child processes with output
   assertions (the PostgreSQL one offline and, when configured, live); and a
   plain-Node consumer imports all eleven `dist/` entrypoints and composes them.
-- Static packaging invariants for every workspace package: name, private flag,
-  license, ESM entrypoint, packed-file allow-list, CLI bin shebang, and internal
-  `workspace:*` dependencies.
+- Static packaging invariants for every workspace package: name, version,
+  repository metadata, license, ESM entrypoint, packed-file allow-list, CLI bin
+  shebang, and internal `workspace:*` dependencies.
 - Deterministic pull/backpressure tests: `map` and `batch` read upstream only as
   fast as the consumer pulls.
 - `docs/API-STABILITY.md` and this changelog.
@@ -181,11 +184,18 @@ All notable changes are recorded here. Rake Runtime is pre-1.0; see
 
 ### Changed
 
+- Workspace packages are published to npm as unscoped `rake-*` packages at
+  version `0.1.0`, with `repository`, `homepage`, and `bugs` metadata; package
+  imports and documentation use the new names.
+- README redesigned with a hero banner, layered architecture diagram, and query
+  strategy diagram in `docs/assets/`.
+- Repository enforces LF line endings through `.gitattributes`; the Windows
+  direct-scan test normalizes its expected path through `realpath`.
 - Root `package.json` declares the Apache-2.0 license.
 - Query documentation records the DuckDB filesystem confinement boundary.
-- `pnpm pack` output for all eleven packages was installed into a fresh consumer
-  project through local `file:` overrides and both the library and CLI ran
-  successfully. Nothing was published.
+- Packing and installing all eleven packages into a fresh consumer project
+  through local `file:` overrides was verified before the 0.1.0 publication;
+  both the library and CLI ran successfully.
 - Onboarding documentation fixes from the fresh-developer QA pass: the CLI query
   example binds its positional placeholder, Getting Started no longer claims the
   CLI lacks storage writes, and `examples/file-query` has a README covering its

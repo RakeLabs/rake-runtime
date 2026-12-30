@@ -1,4 +1,4 @@
-import { type ConfigValidator, type JsonSchema, RakeError } from "@rake/connector-sdk";
+import { type ConfigValidator, type JsonSchema, RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 import { assertValidHostKeyConfig } from "./hostkey.js";
 import { isAbsoluteRemotePath } from "./paths.js";

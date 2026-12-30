@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { isRakeError, type RakeError } from "@rake/connector-sdk";
+import { isRakeError, type RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import {
   createEnvSecretAccessor,

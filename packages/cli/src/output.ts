@@ -6,7 +6,7 @@
  * secrets, or stack traces.
  */
 
-import { isRakeError } from "@rake/connector-sdk";
+import { isRakeError } from "rake-connector-sdk";
 import { UsageError } from "./args.js";
 
 /** Recursively converts a value into something `JSON.stringify` accepts. */

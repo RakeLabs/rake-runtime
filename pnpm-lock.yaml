@@ -184,97 +184,97 @@ importers:
 
   examples/cli:
     dependencies:
-      '@rake/cli':
+      rake-cli:
         specifier: workspace:*
         version: link:../../packages/cli
 
   examples/file-query:
     dependencies:
-      '@rake/connector-filesystem':
+      rake-connector-filesystem:
         specifier: workspace:*
         version: link:../../packages/connector-filesystem
-      '@rake/connector-sftp':
+      rake-connector-sftp:
         specifier: workspace:*
         version: link:../../packages/connector-sftp
-      '@rake/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@rake/query':
+      rake-query:
         specifier: workspace:*
         version: link:../../packages/query
-      '@rake/query-duckdb':
+      rake-query-duckdb:
         specifier: workspace:*
         version: link:../../packages/query-duckdb
+      rake-runtime:
+        specifier: workspace:*
+        version: link:../../packages/core
 
   examples/filesystem-list:
     dependencies:
-      '@rake/connector-filesystem':
+      rake-connector-filesystem:
         specifier: workspace:*
         version: link:../../packages/connector-filesystem
-      '@rake/core':
+      rake-runtime:
         specifier: workspace:*
         version: link:../../packages/core
 
   examples/flow-execution:
     dependencies:
-      '@rake/execution':
+      rake-execution:
         specifier: workspace:*
         version: link:../../packages/execution
-      '@rake/flow':
+      rake-flow:
         specifier: workspace:*
         version: link:../../packages/flow
 
   examples/postgres-scan-query:
     dependencies:
-      '@rake/connector-filesystem':
+      rake-connector-filesystem:
         specifier: workspace:*
         version: link:../../packages/connector-filesystem
-      '@rake/connector-postgres':
+      rake-connector-postgres:
         specifier: workspace:*
         version: link:../../packages/connector-postgres
-      '@rake/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@rake/query':
+      rake-query:
         specifier: workspace:*
         version: link:../../packages/query
-      '@rake/query-duckdb':
+      rake-query-duckdb:
         specifier: workspace:*
         version: link:../../packages/query-duckdb
+      rake-runtime:
+        specifier: workspace:*
+        version: link:../../packages/core
 
   packages/cli:
     dependencies:
-      '@rake/connector-filesystem':
+      rake-connector-filesystem:
         specifier: workspace:*
         version: link:../connector-filesystem
-      '@rake/connector-postgres':
+      rake-connector-postgres:
         specifier: workspace:*
         version: link:../connector-postgres
-      '@rake/connector-rest':
+      rake-connector-rest:
         specifier: workspace:*
         version: link:../connector-rest
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
-      '@rake/connector-sftp':
+      rake-connector-sftp:
         specifier: workspace:*
         version: link:../connector-sftp
-      '@rake/core':
-        specifier: workspace:*
-        version: link:../core
-      '@rake/query':
+      rake-query:
         specifier: workspace:*
         version: link:../query
-      '@rake/query-duckdb':
+      rake-query-duckdb:
         specifier: workspace:*
         version: link:../query-duckdb
+      rake-runtime:
+        specifier: workspace:*
+        version: link:../core
       zod:
         specifier: ^4.6.7
         version: 4.6.7
 
   packages/connector-filesystem:
     dependencies:
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
       zod:
@@ -283,15 +283,15 @@ importers:
 
   packages/connector-postgres:
     dependencies:
-      '@rake/connector-sdk':
-        specifier: workspace:*
-        version: link:../connector-sdk
       pg:
         specifier: ^8.23.1
         version: 8.23.1
       pg-cursor:
         specifier: ^2.22.1
         version: 2.22.1(pg@8.23.1)
+      rake-connector-sdk:
+        specifier: workspace:*
+        version: link:../connector-sdk
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -305,7 +305,7 @@ importers:
 
   packages/connector-rest:
     dependencies:
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
       zod:
@@ -316,7 +316,7 @@ importers:
 
   packages/connector-sftp:
     dependencies:
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
       ssh2:
@@ -332,13 +332,13 @@ importers:
 
   packages/core:
     dependencies:
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
 
   packages/execution:
     dependencies:
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
       zod:
@@ -347,13 +347,13 @@ importers:
 
   packages/flow:
     dependencies:
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
 
   packages/query:
     dependencies:
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
       zod:
@@ -365,10 +365,10 @@ importers:
       '@duckdb/node-api':
         specifier: 2.0.1-r.1
         version: 2.0.1-r.1
-      '@rake/connector-sdk':
+      rake-connector-sdk:
         specifier: workspace:*
         version: link:../connector-sdk
-      '@rake/query':
+      rake-query:
         specifier: workspace:*
         version: link:../query
 

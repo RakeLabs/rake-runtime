@@ -13,7 +13,7 @@ From the repository root:
 ```bash
 pnpm install
 pnpm build
-pnpm --filter @rake/example-file-query start
+pnpm --filter rake-example-file-query start
 ```
 
 Expected output (the engine plan below the rows is abbreviated):
@@ -48,6 +48,6 @@ at `<RAKE_SFTP_ROOT>/orders.jsonl` on the server and set:
   `SHA256:...` form)
 - `RAKE_SFTP_PORT` (optional, default `22`)
 
-Then run `pnpm --filter @rake/example-file-query start` again. The first line
+Then run `pnpm --filter rake-example-file-query start` again. The first line
 reports `orders source: sftp` and the `orders` dataset reports `sftp jsonl`.
 Host-key verification cannot be disabled.

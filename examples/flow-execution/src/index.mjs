@@ -5,12 +5,12 @@
  * 2. Executes a streaming handler with the embedded provider.
  * 3. Executes the same shaped request in an isolated child process.
  *
- * Run `pnpm build` first, then `pnpm --filter @rake/example-flow-execution start`.
+ * Run `pnpm build` first, then `pnpm --filter rake-example-flow-execution start`.
  */
 
 import { fileURLToPath } from "node:url";
-import { createEmbeddedExecutionProvider, createIsolatedExecutionProvider } from "@rake/execution";
-import { batch, filter, map, writeToSink } from "@rake/flow";
+import { createEmbeddedExecutionProvider, createIsolatedExecutionProvider } from "rake-execution";
+import { batch, filter, map, writeToSink } from "rake-flow";
 
 const orders = [
   { id: "A-1", region: "eu", amount: 12.5 },

@@ -1,5 +1,5 @@
 /**
- * @rake/cli
+ * rake-cli
  *
  * The Rake command-line interface. Built-in commands only; connector packages
  * come from a compiled-in allow-list.

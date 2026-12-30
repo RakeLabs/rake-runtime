@@ -1,5 +1,5 @@
 import path from "node:path";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 
 /**
  * Remote paths are POSIX paths regardless of the local platform. These helpers

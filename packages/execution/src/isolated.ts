@@ -2,7 +2,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import type { Readable } from "node:stream";
-import { type Logger, RakeError, silentLogger } from "@rake/connector-sdk";
+import { type Logger, RakeError, silentLogger } from "rake-connector-sdk";
 import {
   encodeWorkerInput,
   isExecutionProtocolCompatible,

@@ -1,7 +1,7 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
-import { paginateRest, requestRest, restConnector } from "@rake/connector-rest";
-import { Rake, RakeError } from "@rake/core";
+import { paginateRest, requestRest, restConnector } from "rake-connector-rest";
+import { Rake, RakeError } from "rake-runtime";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 function json(response: http.ServerResponse, status: number, value: unknown): void {
@@ -147,7 +147,7 @@ describe("REST connector over a real HTTP server", () => {
     expect(response.body).toMatchObject({
       method: "GET",
       authorization: "Bearer integration-secret-token",
-      userAgent: "rake-runtime/0.0.0",
+      userAgent: "rake-runtime/0.1.0",
       query: { q: ["a", "b"] },
     });
   });

@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 
 const MAX_SQL_LENGTH = 100_000;

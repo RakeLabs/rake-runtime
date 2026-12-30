@@ -3,7 +3,7 @@ import {
   type InvokeOptions,
   type OperationContext,
   RakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 
 /** Combines zero or more abort signals into one. */
 export function combineSignals(signals: readonly (AbortSignal | undefined)[]): AbortSignal {

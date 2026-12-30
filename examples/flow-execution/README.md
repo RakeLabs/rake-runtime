@@ -10,7 +10,7 @@ From the repository root:
 ```bash
 pnpm install
 pnpm build
-pnpm --filter @rake/example-flow-execution start
+pnpm --filter rake-example-flow-execution start
 ```
 
 ## What it does

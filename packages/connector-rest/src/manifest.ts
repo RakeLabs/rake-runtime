@@ -4,7 +4,7 @@ import {
   defineOperation,
   type JsonSchema,
   type OperationDefinition,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { z } from "zod";
 import { restConfigValidator } from "./config.js";
 import { paginateInputSchema, requestInputSchema } from "./operations.js";
@@ -35,7 +35,7 @@ const operations: readonly OperationDefinition[] = [
 export const restManifest: ConnectorManifest = {
   id: "rest",
   name: "REST API",
-  version: "0.0.0",
+  version: "0.1.0",
   apiVersion: CONNECTOR_API_VERSION,
   family: "api",
   capabilities: restCapabilities,

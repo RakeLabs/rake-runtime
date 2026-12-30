@@ -12,7 +12,7 @@ import {
   RakeError,
   type SecretAccessor,
   silentLogger,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { abortable, createOperationContext, type OperationContextHandle } from "./context.js";
 import type { RakeOptions, SourceDefinition } from "./options.js";
 import { RakeSource, type SourceRuntime } from "./source.js";

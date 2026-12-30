@@ -1,7 +1,7 @@
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createQueryService, type QueryDataset } from "../src/index.js";
 import { collect, createFakeSource, FakeEngine } from "./helpers.js";

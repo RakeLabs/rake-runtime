@@ -82,14 +82,14 @@ cli ───────────────────▶ core + official
                          + query + query-duckdb + zod
 ```
 
-Connectors never import from `@rake/core`. Typed operation helpers accept the
+Connectors never import from `rake-runtime`. Typed operation helpers accept the
 `OperationInvoker` interface from the SDK instead. `query` and `core` never
 import DuckDB; only the optional adapter does. Flow and execution do not depend
-on a concrete connector or on `@rake/core`.
+on a concrete connector or on `rake-runtime`.
 
 ## Adding a connector
 
-1. Create `packages/connector-<name>` with `@rake/connector-sdk` as a dependency.
+1. Create `packages/connector-<name>` with `rake-connector-sdk` as a dependency.
 2. Define a configuration validator and an operation list.
 3. Implement `ConnectorInstance` (`connect`, `execute`, optional `stream`,
    `healthCheck`, `close`).

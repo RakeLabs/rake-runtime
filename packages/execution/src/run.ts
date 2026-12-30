@@ -4,7 +4,7 @@ import {
   RakeError,
   silentLogger,
   type SerializedRakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import type {
   ExecutionCancelReason,
   ExecutionEvent,

@@ -1,6 +1,6 @@
 # Flow
 
-Status: **implemented** in `@rake/flow`. Flows are lazy, cancellable, bounded
+Status: **implemented** in `rake-flow`. Flows are lazy, cancellable, bounded
 transforms over `AsyncIterable`. They are deliberately not a scheduler,
 orchestrator, or ETL engine.
 
@@ -29,7 +29,7 @@ type FlowStage<I, O> = (source: Flow<I>) => Flow<O>;
 ## Usage
 
 ```ts
-import { batch, filter, map, pipeline, validate, writeToSink } from "@rake/flow";
+import { batch, filter, map, pipeline, validate, writeToSink } from "rake-flow";
 
 async function* source(): AsyncGenerator<Order> {
   // In a real pipeline this would be a connector's streamed read.

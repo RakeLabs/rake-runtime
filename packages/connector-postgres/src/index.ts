@@ -1,5 +1,5 @@
 /**
- * @rake/connector-postgres
+ * rake-connector-postgres
  *
  * A pooled PostgreSQL connector. Advertises `database.query`,
  * `database.execute`, `database.transaction`, and `database.schema`. Parameter

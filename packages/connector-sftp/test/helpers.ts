@@ -1,4 +1,4 @@
-import { type ConnectorContext, type OperationContext, RakeError } from "@rake/connector-sdk";
+import { type ConnectorContext, type OperationContext, RakeError } from "rake-connector-sdk";
 import { type SftpConfig, sftpConfigValidator } from "../src/config.js";
 
 /** A syntactically valid OpenSSH host key line for tests. */

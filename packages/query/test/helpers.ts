@@ -6,7 +6,7 @@ import type {
   QueryRow,
   RegisteredTable,
 } from "../src/index.js";
-import { type InvokeOptions, type OperationInvoker, RakeError } from "@rake/connector-sdk";
+import { type InvokeOptions, type OperationInvoker, RakeError } from "rake-connector-sdk";
 
 /** An `OperationInvoker` that streams synthetic file contents in small chunks. */
 export interface FakeSource extends OperationInvoker {

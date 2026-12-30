@@ -1,5 +1,5 @@
 /**
- * @rake/connector-sftp
+ * rake-connector-sftp
  *
  * A root-confined SFTP connector. Advertises `storage.list`, `storage.stat`,
  * `storage.read`, `storage.write`, and `storage.delete`. Host keys are always

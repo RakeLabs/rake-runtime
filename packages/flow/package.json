@@ -1,8 +1,16 @@
 {
-  "name": "@rake/flow",
-  "version": "0.0.0",
-  "private": true,
+  "name": "rake-flow",
+  "version": "0.1.0",
   "description": "Rake flow primitives: bounded, cancellable streaming transforms over AsyncIterable.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RakeLabs/rake-runtime.git",
+    "directory": "packages/flow"
+  },
+  "homepage": "https://github.com/RakeLabs/rake-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/RakeLabs/rake-runtime/issues"
+  },
   "type": "module",
   "license": "Apache-2.0",
   "engines": {
@@ -24,6 +32,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@rake/connector-sdk": "workspace:*"
+    "rake-connector-sdk": "workspace:*"
   }
 }

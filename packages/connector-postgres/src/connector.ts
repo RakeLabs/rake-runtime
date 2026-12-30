@@ -7,7 +7,7 @@ import {
   isRakeError,
   type OperationContext,
   RakeError,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 import { type PostgresConfig, postgresConfigValidator } from "./config.js";
 import { postgresManifest } from "./manifest.js";
 import {

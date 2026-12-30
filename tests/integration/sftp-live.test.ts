@@ -5,8 +5,8 @@ import {
   sftpConnector,
   statRemoteFile,
   writeRemoteFile,
-} from "@rake/connector-sftp";
-import { Rake } from "@rake/core";
+} from "rake-connector-sftp";
+import { Rake } from "rake-runtime";
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 

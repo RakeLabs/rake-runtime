@@ -1,5 +1,5 @@
-import { loadConnectorPlugins } from "@rake/core";
-import { RakeError } from "@rake/connector-sdk";
+import { loadConnectorPlugins } from "rake-runtime";
+import { RakeError } from "rake-connector-sdk";
 import { getList, type ParsedFlags } from "./args.js";
 import type { CliIo } from "./io.js";
 import {

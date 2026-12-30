@@ -4,7 +4,7 @@ import type {
   HealthStatus,
   InvokeOptions,
   OperationInvoker,
-} from "@rake/connector-sdk";
+} from "rake-connector-sdk";
 
 /**
  * Internal contract the runtime implements for each source. `RakeSource` is a

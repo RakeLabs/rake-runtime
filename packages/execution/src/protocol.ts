@@ -8,7 +8,7 @@
  * worker, which is **not implemented**.
  */
 
-import { isApiVersionCompatible, RAKE_ERROR_CODES, RakeError } from "@rake/connector-sdk";
+import { isApiVersionCompatible, RAKE_ERROR_CODES, RakeError } from "rake-connector-sdk";
 import { z } from "zod";
 import { EXECUTION_PROTOCOL_VERSION } from "./types.js";
 

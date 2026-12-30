@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
-import { filesystemConnector, listFiles, readFile } from "@rake/connector-filesystem";
-import { Rake } from "@rake/core";
+import { filesystemConnector, listFiles, readFile } from "rake-connector-filesystem";
+import { Rake } from "rake-runtime";
 
 const root = fileURLToPath(new URL("../data", import.meta.url));
 

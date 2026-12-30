@@ -7,7 +7,7 @@
 
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 
 /** Maximum bytes accepted from `--input-file` and stdin. */
 export const MAX_INPUT_BYTES = 1024 * 1024;

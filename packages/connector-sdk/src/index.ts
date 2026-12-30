@@ -1,5 +1,5 @@
 /**
- * @rake/connector-sdk
+ * rake-connector-sdk
  *
  * Public connector contract: manifests, capabilities, contexts, errors,
  * invocation helpers, and the conformance kit.

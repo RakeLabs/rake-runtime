@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { filesystemConnector } from "@rake/connector-filesystem";
-import { executePostgres, postgresConnector } from "@rake/connector-postgres";
-import { Rake } from "@rake/core";
-import { createQueryService } from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
+import { filesystemConnector } from "rake-connector-filesystem";
+import { executePostgres, postgresConnector } from "rake-connector-postgres";
+import { Rake } from "rake-runtime";
+import { createQueryService } from "rake-query";
+import { createDuckDBQueryEngine } from "rake-query-duckdb";
 
 const dataRoot = fileURLToPath(new URL("../data", import.meta.url));
 

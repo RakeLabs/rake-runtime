@@ -1,5 +1,5 @@
 /**
- * @rake/execution
+ * rake-execution
  *
  * One cancellable execution contract with two implemented providers:
  *

@@ -1,4 +1,4 @@
-import { type LogFields, type Logger, type LogLevel, redactFields } from "@rake/connector-sdk";
+import { type LogFields, type Logger, type LogLevel, redactFields } from "rake-connector-sdk";
 
 const LEVEL_ORDER: Record<LogLevel, number> = {
   debug: 10,

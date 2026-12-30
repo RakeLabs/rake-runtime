@@ -401,7 +401,7 @@ describe("runCli basics", () => {
   it("prints the version", async () => {
     const io = await run(["--version"]);
     expect(io.code).toBe(0);
-    expect(io.stdoutLines).toEqual(["0.0.0"]);
+    expect(io.stdoutLines).toEqual(["0.1.0"]);
   });
 
   it("returns exit code 2 for usage errors", async () => {

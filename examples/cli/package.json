@@ -1,6 +1,6 @@
 {
-  "name": "@rake/example-cli",
-  "version": "0.0.0",
+  "name": "rake-example-cli",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Run the Rake CLI against a local synthetic CSV.",
@@ -10,6 +10,6 @@
     "query": "rake query --config rake.json --dataset people=data:data/people.csv:csv --sql \"SELECT team, count(*) AS n FROM people GROUP BY team ORDER BY team\""
   },
   "dependencies": {
-    "@rake/cli": "workspace:*"
+    "rake-cli": "workspace:*"
   }
 }

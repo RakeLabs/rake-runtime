@@ -5,7 +5,7 @@
  * connect, so they are a separate, explicit command.
  */
 
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { getBoolean, requireString, type ParsedFlags } from "../args.js";
 import { loadConfig } from "../config.js";
 import type { CliIo } from "../io.js";

@@ -1,5 +1,5 @@
 import { isAbsolute } from "node:path";
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import type {
   CsvOptions,
   DatasetFormat,

@@ -6,12 +6,14 @@
   <a href="https://github.com/RakeLabs/rake-runtime/actions/workflows/ci.yml">
     <img src="https://github.com/RakeLabs/rake-runtime/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" />
   </a>
+  <a href="https://www.npmjs.com/package/rake-runtime">
+    <img src="https://img.shields.io/npm/v/rake-runtime?style=flat-square&amp;color=22c55e" alt="npm version" />
+  </a>
   <a href="./LICENSE">
     <img src="https://img.shields.io/badge/license-Apache--2.0-0f172a?style=flat-square" alt="License: Apache-2.0" />
   </a>
   <img src="https://img.shields.io/badge/Node.js-22%2B-0f172a?style=flat-square&amp;logo=nodedotjs&amp;logoColor=5FA04E" alt="Node.js 22 or newer" />
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="Strict TypeScript" />
-  <img src="https://img.shields.io/badge/status-pre--1.0%20%C2%B7%20unpublished-f59e0b?style=flat-square" alt="Pre-1.0 and unpublished" />
 </p>
 
 <p align="center">
@@ -21,10 +23,11 @@
 </p>
 
 > [!IMPORTANT]
-> **Pre-1.0 and deliberately narrow.** Rake Runtime implements a real, tested
-> vertical slice across its documented scope. Packages are private and
-> unpublished. See [Implementation Status](./docs/implementation/STATUS.md) for
-> verified capabilities, evidence, and known limitations before depending on it.
+> **Version 0.1.0 is the first public release; the API is still pre-1.0.**
+> Rake Runtime implements a real, tested vertical slice across its documented
+> scope, published on npm as `rake-*` packages. See
+> [Implementation Status](./docs/implementation/STATUS.md) for verified
+> capabilities, evidence, and known limitations before depending on it.
 
 ## Why Rake Runtime
 
@@ -65,18 +68,18 @@ systems you already run.
 
 The architecture is intentionally small at the center and strict at the edges:
 
-- **`@rake/core`** owns named sources, connector registration, lazy or eager
+- **`rake-runtime`** owns named sources, connector registration, lazy or eager
   connection, lifecycle rollback, capability-gated dispatch, cancellation,
   deadlines, and idempotent close.
-- **`@rake/connector-sdk`** defines manifests, API-version checks, capabilities,
+- **`rake-connector-sdk`** defines manifests, API-version checks, capabilities,
   operations, typed contexts, stable `RakeError` codes, redaction, and the
   connector conformance kit.
 - **Official connectors** implement native operations and depend only on the
   SDK. They never import core.
-- **`@rake/query`, `@rake/flow`, and `@rake/execution`** add optional processing
+- **`rake-query`, `rake-flow`, and `rake-execution`** add optional processing
   capabilities without bloating the runtime core. DuckDB is isolated behind
-  the optional `@rake/query-duckdb` adapter.
-- **`@rake/cli`** exposes the same runtime as a one-shot command-line tool with
+  the optional `rake-query-duckdb` adapter.
+- **`rake-cli`** exposes the same runtime as a one-shot command-line tool with
   strict configuration and explicitly loaded plugins.
 
 See [Architecture Overview](./docs/architecture/OVERVIEW.md) for layer,
@@ -84,7 +87,23 @@ dependency, lifecycle, and failure-handling details.
 
 ## Quick start
 
-**Requirements:** Node.js 22 or newer and pnpm 12.
+**Requirements:** Node.js 22 or newer. pnpm 12 is only needed to build this
+repository.
+
+### Install from npm
+
+```bash
+npm install rake-runtime rake-connector-filesystem rake-query rake-query-duckdb
+```
+
+The CLI is published separately:
+
+```bash
+npm install --global rake-cli
+rake --help
+```
+
+### Work from the repository
 
 ```bash
 git clone https://github.com/RakeLabs/rake-runtime.git
@@ -93,9 +112,6 @@ pnpm install
 pnpm build
 ```
 
-Packages are not published to npm yet; inside this workspace, examples and
-applications resolve `@rake/*` packages through pnpm.
-
 ### Run your first query
 
 This embedded example registers the local filesystem connector, streams a CSV
@@ -103,10 +119,10 @@ through a private staging directory, and runs SQL through the optional DuckDB
 adapter:
 
 ```ts
-import { Rake } from "@rake/core";
-import { filesystemConnector } from "@rake/connector-filesystem";
-import { createQueryService } from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
+import { Rake } from "rake-runtime";
+import { filesystemConnector } from "rake-connector-filesystem";
+import { createQueryService } from "rake-query";
+import { createDuckDBQueryEngine } from "rake-query-duckdb";
 
 const rake = await Rake.create({
   connectors: [filesystemConnector],
@@ -153,11 +169,11 @@ A complete runnable version lives in
 ### Try the CLI
 
 ```bash
-node packages/cli/bin/rake.mjs connectors list
-node packages/cli/bin/rake.mjs config validate --config rake.json
-node packages/cli/bin/rake.mjs run --config rake.json --source data \
+rake connectors list
+rake config validate --config rake.json
+rake run --config rake.json --source data \
   --operation list --input '{"path":"."}'
-node packages/cli/bin/rake.mjs query --config rake.json \
+rake query --config rake.json \
   --dataset people=data:people.csv:csv \
   --sql 'SELECT team, count(*) AS n FROM people GROUP BY team'
 ```
@@ -185,7 +201,7 @@ Every query dataset reports exactly how it was accessed:
 The query service is engine-agnostic and owns validation, per-dataset and total
 staging bounds, cancellation, plan metadata, and guaranteed cleanup. The
 DuckDB adapter accepts one parameterized read-only `SELECT`, streams rows lazily,
-and keeps its native dependency out of `@rake/core` and `@rake/query`.
+and keeps its native dependency out of `rake-runtime` and `rake-query`.
 
 **Honest boundaries:** Rake does not parse SQL to derive projections or
 predicates, does not push joins or aggregates into sources, and does not claim
@@ -198,10 +214,10 @@ inference behavior, and error codes.
 
 | Connector | Package | Native operations | Built-in guardrails |
 | --- | --- | --- | --- |
-| **Filesystem** | `@rake/connector-filesystem` | `list`, `stat`, streamed `read`, `write`, `delete` | Root confinement, traversal defense, fail-closed symlink policy, entry/byte limits, atomic replace |
-| **SFTP** | `@rake/connector-sftp` | `list`, `stat`, streamed `read`, `write`, `delete` | Mandatory host-key verification (pinned keys, SHA256 fingerprints, or `known_hosts`), remote-root confinement, secret references, byte/entry limits |
-| **PostgreSQL** | `@rake/connector-postgres` | streamed `query`, validated `scan`, `execute`, bounded `transaction`, bounded `schema` | Pooled connections, bound parameters always, server/client timeouts, row limits, cursor cancellation, secret references |
-| **REST** | `@rake/connector-rest` | `request`, streamed `paginate` | Base-URL and path-prefix policy, opt-in plain HTTP/mutating methods/redirects, secret-reference auth, bounded request/response sizes and pages |
+| **Filesystem** | `rake-connector-filesystem` | `list`, `stat`, streamed `read`, `write`, `delete` | Root confinement, traversal defense, fail-closed symlink policy, entry/byte limits, atomic replace |
+| **SFTP** | `rake-connector-sftp` | `list`, `stat`, streamed `read`, `write`, `delete` | Mandatory host-key verification (pinned keys, SHA256 fingerprints, or `known_hosts`), remote-root confinement, secret references, byte/entry limits |
+| **PostgreSQL** | `rake-connector-postgres` | streamed `query`, validated `scan`, `execute`, bounded `transaction`, bounded `schema` | Pooled connections, bound parameters always, server/client timeouts, row limits, cursor cancellation, secret references |
+| **REST** | `rake-connector-rest` | `request`, streamed `paginate` | Base-URL and path-prefix policy, opt-in plain HTTP/mutating methods/redirects, secret-reference auth, bounded request/response sizes and pages |
 
 SFTP configuration is rejected before connecting unless trusted host material
 is supplied; verification cannot be disabled. REST requests never leave the
@@ -210,7 +226,7 @@ PostgreSQL `query` streams through a cursor; `execute` is explicitly documented
 as buffered and bounded, not a large-read path.
 
 ```ts
-import { postgresConnector, queryPostgres } from "@rake/connector-postgres";
+import { postgresConnector, queryPostgres } from "rake-connector-postgres";
 
 const rake = await Rake.create({
   connectors: [postgresConnector],
@@ -239,10 +255,10 @@ for await (const row of queryPostgres(rake.source("warehouse"), {
 
 ## Streaming flows and execution
 
-**`@rake/flow`** adds lazy, pull-based transforms over any `AsyncIterable`:
+**`rake-flow`** adds lazy, pull-based transforms over any `AsyncIterable`:
 
 ```ts
-import { batch, filter, map, writeToSink } from "@rake/flow";
+import { batch, filter, map, writeToSink } from "rake-flow";
 
 await writeToSink(
   batch(
@@ -261,7 +277,7 @@ await writeToSink(
 - `writeToSink` closes the sink exactly once, stops before pulling upstream when
   already aborted, and preserves the original failure if cleanup also fails.
 
-**`@rake/execution`** provides one request/event/result contract behind
+**`rake-execution`** provides one request/event/result contract behind
 interchangeable providers:
 
 - **Embedded provider:** explicit handler registry; no `eval`, dynamic import,
@@ -307,20 +323,20 @@ Report suspected vulnerabilities according to the
 
 | Package | Responsibility |
 | --- | --- |
-| `@rake/connector-sdk` | Connector contract, manifests, capabilities, contexts, errors, redaction, conformance kit |
-| `@rake/core` | Embedded runtime: source registry, lifecycle, capability-gated dispatch, cancellation, plugins |
-| `@rake/connector-filesystem` | Root-confined local filesystem operations |
-| `@rake/connector-sftp` | Root-confined SFTP operations with mandatory host-key verification |
-| `@rake/connector-postgres` | Pooled PostgreSQL operations with streamed queries and validated scan descriptors |
-| `@rake/connector-rest` | Policy-bounded REST requests and streamed pagination |
-| `@rake/query` | Engine-agnostic query service: validation, bounded staging, plans, cancellation, cleanup |
-| `@rake/query-duckdb` | Optional DuckDB adapter for `@rake/query` |
-| `@rake/flow` | Lazy, bounded streaming transforms and sink writing |
-| `@rake/execution` | Embedded and isolated execution providers behind one contract |
-| `@rake/cli` | One-shot command-line discovery, config validation, operations, and SQL |
+| [`rake-connector-sdk`](https://www.npmjs.com/package/rake-connector-sdk) | Connector contract, manifests, capabilities, contexts, errors, redaction, conformance kit |
+| [`rake-runtime`](https://www.npmjs.com/package/rake-runtime) | Embedded runtime: source registry, lifecycle, capability-gated dispatch, cancellation, plugins |
+| [`rake-connector-filesystem`](https://www.npmjs.com/package/rake-connector-filesystem) | Root-confined local filesystem operations |
+| [`rake-connector-sftp`](https://www.npmjs.com/package/rake-connector-sftp) | Root-confined SFTP operations with mandatory host-key verification |
+| [`rake-connector-postgres`](https://www.npmjs.com/package/rake-connector-postgres) | Pooled PostgreSQL operations with streamed queries and validated scan descriptors |
+| [`rake-connector-rest`](https://www.npmjs.com/package/rake-connector-rest) | Policy-bounded REST requests and streamed pagination |
+| [`rake-query`](https://www.npmjs.com/package/rake-query) | Engine-agnostic query service: validation, bounded staging, plans, cancellation, cleanup |
+| [`rake-query-duckdb`](https://www.npmjs.com/package/rake-query-duckdb) | Optional DuckDB adapter for `rake-query` |
+| [`rake-flow`](https://www.npmjs.com/package/rake-flow) | Lazy, bounded streaming transforms and sink writing |
+| [`rake-execution`](https://www.npmjs.com/package/rake-execution) | Embedded and isolated execution providers behind one contract |
+| [`rake-cli`](https://www.npmjs.com/package/rake-cli) | One-shot command-line discovery, config validation, operations, and SQL |
 
-All packages are currently `private: true` at version `0.0.0`; nothing is
-published to a registry by this repository.
+All eleven packages are published publicly on npm at version `0.1.0` as
+unscoped `rake-*` packages.
 
 ## Examples
 
@@ -329,11 +345,11 @@ and has its own README:
 
 | Example | Demonstrates | Run |
 | --- | --- | --- |
-| [`filesystem-list`](./examples/filesystem-list) | Runtime creation, recursive listing, bounded file streaming | `pnpm --filter @rake/example-filesystem-list start` |
-| [`file-query`](./examples/file-query) | SQL join across local CSV and JSONL, optional SFTP dataset | `pnpm --filter @rake/example-file-query start` |
-| [`postgres-scan-query`](./examples/postgres-scan-query) | Caller-described PostgreSQL scan joined with local CSV, offline fallback | `pnpm --filter @rake/example-postgres-scan-query start` |
-| [`flow-execution`](./examples/flow-execution) | Bounded flow transforms, embedded and isolated execution providers | `pnpm --filter @rake/example-flow-execution start` |
-| [`cli`](./examples/cli) | Config validation, source listing, and SQL aggregation through the CLI | `pnpm --filter @rake/example-cli start` |
+| [`filesystem-list`](./examples/filesystem-list) | Runtime creation, recursive listing, bounded file streaming | `pnpm --filter rake-example-filesystem-list start` |
+| [`file-query`](./examples/file-query) | SQL join across local CSV and JSONL, optional SFTP dataset | `pnpm --filter rake-example-file-query start` |
+| [`postgres-scan-query`](./examples/postgres-scan-query) | Caller-described PostgreSQL scan joined with local CSV, offline fallback | `pnpm --filter rake-example-postgres-scan-query start` |
+| [`flow-execution`](./examples/flow-execution) | Bounded flow transforms, embedded and isolated execution providers | `pnpm --filter rake-example-flow-execution start` |
+| [`cli`](./examples/cli) | Config validation, source listing, and SQL aggregation through the CLI | `pnpm --filter rake-example-cli start` |
 
 ## Documentation
 

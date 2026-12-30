@@ -1,8 +1,16 @@
 {
-  "name": "@rake/query-duckdb",
-  "version": "0.0.0",
-  "private": true,
+  "name": "rake-query-duckdb",
+  "version": "0.1.0",
   "description": "DuckDB query engine adapter for Rake Runtime.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RakeLabs/rake-runtime.git",
+    "directory": "packages/query-duckdb"
+  },
+  "homepage": "https://github.com/RakeLabs/rake-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/RakeLabs/rake-runtime/issues"
+  },
   "type": "module",
   "license": "Apache-2.0",
   "engines": {
@@ -25,7 +33,7 @@
   },
   "dependencies": {
     "@duckdb/node-api": "2.0.1-r.1",
-    "@rake/connector-sdk": "workspace:*",
-    "@rake/query": "workspace:*"
+    "rake-connector-sdk": "workspace:*",
+    "rake-query": "workspace:*"
   }
 }

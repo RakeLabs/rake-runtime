@@ -1,4 +1,4 @@
-import type { InvokeOptions, OperationInvoker } from "@rake/connector-sdk";
+import type { InvokeOptions, OperationInvoker } from "rake-connector-sdk";
 import type {
   ExecuteInput,
   ExecuteResult,

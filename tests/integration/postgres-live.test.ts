@@ -9,11 +9,11 @@ import {
   queryPostgres,
   runPostgresTransaction,
   scanPostgres,
-} from "@rake/connector-postgres";
-import { filesystemConnector } from "@rake/connector-filesystem";
-import { Rake, RakeError } from "@rake/core";
-import { createQueryService, type QueryDataset } from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
+} from "rake-connector-postgres";
+import { filesystemConnector } from "rake-connector-filesystem";
+import { Rake, RakeError } from "rake-runtime";
+import { createQueryService, type QueryDataset } from "rake-query";
+import { createDuckDBQueryEngine } from "rake-query-duckdb";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 function requireEnv(name: string): string {

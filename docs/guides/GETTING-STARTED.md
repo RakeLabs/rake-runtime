@@ -7,23 +7,33 @@ CSV/JSON/JSONL files, bounded flows, and embedded/isolated execution.
 ## Requirements
 
 - Node.js 22 or newer
-- pnpm 12
+- pnpm 12 (only needed when working from this repository)
 
-## Install (from this repository)
+## Install from npm
+
+```bash
+npm install rake-runtime rake-connector-filesystem rake-query rake-query-duckdb
+```
+
+The CLI is available as `rake-cli`:
+
+```bash
+npm install --global rake-cli
+rake --help
+```
+
+## Install from this repository
 
 ```bash
 pnpm install
 pnpm build
 ```
 
-Packages are not published yet. Inside this workspace, examples and tests resolve
-them through pnpm.
-
 ## Create a runtime
 
 ```ts
-import { Rake } from "@rake/core";
-import { filesystemConnector } from "@rake/connector-filesystem";
+import { Rake } from "rake-runtime";
+import { filesystemConnector } from "rake-connector-filesystem";
 
 const rake = await Rake.create({
   connectors: [filesystemConnector],
@@ -54,7 +64,7 @@ Check capabilities before building UI or workflows on top of a source.
 ## List and stat
 
 ```ts
-import { listFiles, statFile } from "@rake/connector-filesystem";
+import { listFiles, statFile } from "rake-connector-filesystem";
 
 const listing = await listFiles(source, { path: ".", recursive: true });
 for (const entry of listing.entries) {
@@ -68,7 +78,7 @@ console.log(info.size, info.modifiedAt);
 ## Stream a file
 
 ```ts
-import { readFile } from "@rake/connector-filesystem";
+import { readFile } from "rake-connector-filesystem";
 
 for await (const chunk of readFile(source, { path: "people.csv" })) {
   // chunk is Uint8Array; consume incrementally
@@ -81,7 +91,7 @@ of at most 64 KiB.
 ## Write and delete files
 
 ```ts
-import { deletePath, writeFile } from "@rake/connector-filesystem";
+import { deletePath, writeFile } from "rake-connector-filesystem";
 
 const result = await writeFile(source, {
   path: "reports/q1.csv",
@@ -121,7 +131,7 @@ verification is mandatory: supply trusted OpenSSH key lines, `SHA256:`
 fingerprints, or a `known_hosts` file/lines, or configuration is rejected.
 
 ```ts
-import { createSftpConnector, listRemoteFiles } from "@rake/connector-sftp";
+import { createSftpConnector, listRemoteFiles } from "rake-connector-sftp";
 
 const sftpRake = await Rake.create({
   connectors: [createSftpConnector()],
@@ -172,7 +182,7 @@ import {
   postgresConnector,
   queryPostgres,
   runPostgresTransaction,
-} from "@rake/connector-postgres";
+} from "rake-connector-postgres";
 
 const pgRake = await Rake.create({
   connectors: [postgresConnector],
@@ -243,7 +253,7 @@ REST requests are confined to the configured `baseUrl` and optional path
 prefixes. Plain HTTP, mutating methods, and redirects are opt-in.
 
 ```ts
-import { paginateRest, requestRest, restConnector } from "@rake/connector-rest";
+import { paginateRest, requestRest, restConnector } from "rake-connector-rest";
 
 const apiRake = await Rake.create({
   connectors: [restConnector],
@@ -285,7 +295,7 @@ pagination links fail with `RAKE_PATH_ESCAPE`.
 Every framework error is a `RakeError` with a stable code:
 
 ```ts
-import { RakeError } from "@rake/core";
+import { RakeError } from "rake-runtime";
 
 try {
   await source.execute("list", { path: "../outside" });
@@ -322,8 +332,8 @@ The query layer is engine-agnostic. The optional DuckDB adapter is the first
 engine implementation:
 
 ```ts
-import { createQueryService } from "@rake/query";
-import { createDuckDBQueryEngine } from "@rake/query-duckdb";
+import { createQueryService } from "rake-query";
+import { createDuckDBQueryEngine } from "rake-query-duckdb";
 
 const queries = createQueryService({
   engine: () => createDuckDBQueryEngine(),
@@ -414,11 +424,11 @@ runnable version that also falls back to local CSV snapshots when
 
 ## Process streams with flows
 
-`@rake/flow` provides lazy, pull-based transforms. Nothing starts until a sink
+`rake-flow` provides lazy, pull-based transforms. Nothing starts until a sink
 or `for await` consumes the stream, and closing the consumer closes the source.
 
 ```ts
-import { batch, filter, map, writeToSink } from "@rake/flow";
+import { batch, filter, map, writeToSink } from "rake-flow";
 
 const controller = new AbortController();
 
@@ -452,7 +462,7 @@ Execution providers share one request/event/result contract. Register handlers
 explicitly; an operation name never loads or evaluates code from input.
 
 ```ts
-import { createEmbeddedExecutionProvider } from "@rake/execution";
+import { createEmbeddedExecutionProvider } from "rake-execution";
 
 const provider = createEmbeddedExecutionProvider({
   maxResultItems: 10_000,
@@ -488,7 +498,7 @@ For process separation, use the isolated provider. It starts one worker process
 per execution and speaks a strict NDJSON protocol:
 
 ```ts
-import { createIsolatedExecutionProvider } from "@rake/execution";
+import { createIsolatedExecutionProvider } from "rake-execution";
 
 const isolated = createIsolatedExecutionProvider({
   workerPath: process.execPath,

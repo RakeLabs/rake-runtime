@@ -1,4 +1,4 @@
-import { RakeError } from "@rake/connector-sdk";
+import { RakeError } from "rake-connector-sdk";
 import { describe, expect, it } from "vitest";
 import { type FlowSink, map, writeToSink } from "../src/index.js";
 import { expectCode, fromArray } from "./helpers.js";
